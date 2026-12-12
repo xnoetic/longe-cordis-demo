@@ -1,0 +1,1823 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fcfcfb">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>Longe · Agent 工作台</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23BC3A29'/%3E%3Cpath d='M10 7v15q0 6 4 2l4-4q7-5 6 1t-14 1' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+ --bg:#fff;--rail:#f6f6f4;--warm:#faf9f7;--paper:#fff;--fg:#262622;--body:#3f403d;--muted:#6b6e68;--minor:#787b75;--line:#e7e7e3;--outline:#dcdcd7;--hover:#f3f3f0;--red:#bd3b2b;--deepred:#a43325;--rosy:#faeee9;--green:#276951;--tint:#edf6f0;--amber:#936421;
+ --font:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+ --serif:Georgia,"Songti SC","STSong","Noto Serif CJK SC",serif;
+ --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+ --railw:clamp(230px,18.4vw,274px);--top:74px;
+ color-scheme:light;color:var(--fg);background:var(--bg);font:16px/1.55 var(--font);font-synthesis:weight;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+*{box-sizing:border-box}
+html,body,#app{width:100%;height:100%;margin:0;overscroll-behavior:none;overflow:hidden}
+button,input,textarea,select{font:inherit;color:inherit}
+button,summary,select{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:0;border:0;padding:0;background:none;font-size:.91rem;line-height:1.42;text-align:left;transition:background-color .14s,color .14s,border-color .14s,box-shadow .14s,transform .14s}
+button:not(:disabled):active{transform:scale(.985)}
+button:disabled{cursor:default;opacity:.55}
+button:focus-visible,summary:focus-visible,a:focus-visible,[tabindex="0"]:focus-visible,select:focus-visible,input[type=checkbox]:focus-visible{outline:3px solid #bf4f3f70;outline-offset:3px}
+input,textarea,select{width:100%;min-width:0;outline:none;border-radius:11px;border:1px solid var(--outline);padding:11px 13px;font-size:1rem;background:var(--paper)}
+input:focus,textarea:focus,select:focus{border-color:#bd665b;box-shadow:0 0 0 3px #c0433010}
+textarea{resize:vertical;display:block;line-height:1.7}
+input::placeholder,textarea::placeholder{color:#8c8e8b}
+input[type=checkbox]{width:17px;height:17px;flex:none;padding:0;margin:0;accent-color:var(--red);cursor:pointer}
+code,kbd{font-family:var(--mono);font-variant-ligatures:none}
+kbd{font:500 .75rem/1.6 var(--font);letter-spacing:.03em;color:var(--minor);margin-left:auto;white-space:nowrap}
+h1,h2,h3,p,ol,ul{margin:0}
+h1,h2,h3,b,strong{font-weight:600}
+h1{font-size:2rem;line-height:1.35;letter-spacing:-.04em}
+h2{font-size:1.3rem;line-height:1.42;letter-spacing:-.02em}
+h3{font-size:1rem;line-height:1.5}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+::selection{background:#f8d4c8;color:#542118}
+svg,.icon{flex-shrink:0;display:block}
+*{scrollbar-width:thin;scrollbar-color:#d5d5d1 transparent}
+.sr,.copyhelper{position:fixed;left:-200vw;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(100%)}
+.onlyMobile{display:none!important}
+.ib{flex:none;width:34px;height:34px;border-radius:9px;color:#6c6e6b;padding:0}
+.ib:hover,.plain:hover,.textbtn:hover{background:var(--hover);color:var(--fg)}
+.ib.tiny{width:26px;height:26px}
+.primary,.destructive,.soft,.plain,.textbtn,.casebtn,.chip,.examplebtn,.gameaction{padding:10px 15px;min-height:41px;border-radius:10px;font-weight:500;font-size:.89rem;white-space:nowrap}
+.primary,.destructive{background:var(--red);color:#fff;box-shadow:0 1px 2px #4221130f,inset 0 0 0 1px #8d271020}
+.primary:hover,.destructive:hover{background:var(--deepred)}
+.destructive{background:#b52e24}
+.soft,.casebtn,.examplebtn{border:1px solid var(--outline);background:var(--paper);color:var(--body);box-shadow:0 1px 2px #141b1810}
+.soft:hover,.casebtn:hover,.examplebtn:hover,.chip:hover,.quickskills button:hover{border-color:#ccccc5;background:#f9f9f7;box-shadow:0 2px 5px #42341e0a}
+.plain,.textbtn{color:var(--body)}
+.textbtn{color:var(--red);font-size:.875rem;padding:7px 8px;min-height:32px}
+.textbtn:hover{background:var(--rosy);color:var(--deepred)}
+.wide{width:100%}
+.small{font-size:.875rem;min-height:34px;padding:7px 12px;border-radius:9px}
+.danger{color:#b4362a!important}
+.danger:hover{background:#fdf1ed!important}
+.sub,.hint,.appdesc,.explainlist p,.guideitems p,.retained p,.empty p{color:var(--muted);font-size:.91rem;line-height:1.7}
+.sub{margin-top:6px}
+.hint{font-size:.845rem;margin:10px 0}
+.badge{display:inline-flex;justify-content:center;align-items:center;gap:5px;flex:none;font-weight:500;line-height:1.45;padding:4px 9px;font-size:.8rem;border-radius:7px;white-space:nowrap}
+.badge.safe{color:#27634c;background:#eaf5ed}
+.badge.warn{color:#855718;background:#fff3d9}
+.badge.muted{color:#646662;background:#f2f3f0}
+.badge.error{color:#a52e23;background:#feeee9}
+.appframe{height:100%;height:100dvh;display:grid;grid-template-columns:var(--railw) minmax(0,1fr);position:relative}
+.rail{min-width:0;min-height:0;overflow:hidden;display:flex;flex-direction:column;background:var(--rail);border-right:1px solid #e9e9e5}
+.brandline,.topline{display:flex;align-items:center;justify-content:space-between;flex:none;height:var(--top);gap:14px}
+.brandline{padding:0 16px 0 21px}
+.brand{gap:9px;font-size:1.41rem;font-weight:680;letter-spacing:-.045em;color:#272822}
+.logo{width:33px;height:33px}
+.railinner{display:flex;flex-direction:column;min-height:0;flex:auto;padding:7px 14px 0}
+.newchat{width:100%;min-height:43px;background:#fff;gap:10px;border:1px solid #e1e1dc;box-shadow:0 2px 3px #29201405,0 1px 1px #29201405;border-radius:12px;justify-content:flex-start;padding:0 13px;font-weight:540;color:#343531;margin:0 0 16px}
+.newchat:hover{border-color:#cccac2;box-shadow:0 2px 5px #39240b0e}
+.railnav,.recent,.sideapps{display:grid;align-content:start;gap:3px}
+.navitem,.appjump,.threadjump,.profile{width:100%;flex:1;padding:0 12px;min-height:41px;gap:12px;border-radius:10px;justify-content:flex-start;font-weight:460;color:#42443f;white-space:nowrap}
+.navitem>.icon,.threadjump>.icon{color:#666962}
+.navnum{margin-left:auto;font-size:.8125rem;line-height:21px;color:#797c76;padding:0 5px}
+.navitem.current,.siderow.current{background:#eaeae6;color:#22231f;font-weight:550}
+.navitem.current .icon{color:#33352e}
+.navitem:hover,.siderow:hover,.profile:hover{background:#eaeae6}
+.sideflow{min-height:0;overflow:auto;flex:1;margin:20px -5px 0;padding:0 5px}
+.sideapps{margin-bottom:20px}
+.grouptitle{display:flex;align-items:center;justify-content:space-between;color:#787a74;padding:0 6px 4px 12px;min-height:32px;font-size:.8rem;font-weight:500;letter-spacing:.025em}
+.grouptitle .ib{width:26px;height:26px;color:var(--minor)}
+.rail .ib:hover{background:#e3e3df}
+.siderow{display:flex;align-items:center;min-width:0;position:relative;border-radius:10px}
+.threadjump{min-height:38px;gap:10px;padding-right:14px;font-size:.885rem;color:#53544f;font-weight:400}
+.threadjump .icon{color:#969892}
+.threadjump span,.appjump span:not(.appicon){text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.appjump{padding-left:10px;gap:9px}
+.siderow .rowact{position:absolute;right:4px;width:26px;height:28px;background:var(--rail);opacity:0}
+.siderow:hover .rowact,.siderow:focus-within .rowact{opacity:1;background:#eaeae6}
+.siderow:hover button:first-child,.siderow:focus-within button:first-child{padding-right:32px}
+.railfoot{border-top:1px solid #e4e5e0;flex:none;margin-top:10px;padding:12px 0 15px}
+.profile{min-height:53px;gap:11px;padding:6px 10px;line-height:1.45;font-size:.92rem;font-weight:530}
+.userpic{flex:none;display:block;border-radius:50%;width:35px;height:35px;overflow:hidden;background:#ced9d0}
+.profile .icon{margin-left:auto;color:#73756f}
+.profile small,.manage-row small,.menuitem small,.scoperow small,.choice small{display:block;margin-top:2px;color:var(--muted);font-size:.795rem;font-weight:400;line-height:1.5}
+.appframe.mini{grid-template-columns:0 minmax(0,1fr)}
+.mini .rail{visibility:hidden}
+.workspace{min-width:0;min-height:0;position:relative;display:flex;flex-direction:column}
+.topline{padding:0 28px 0 30px;gap:16px;position:relative;z-index:1}
+.crumbs,.topactions,.backhome,.grantflag,.cordisbtn{display:flex;align-items:center}
+.crumbs{gap:11px;min-width:0;color:#353532;font-size:.95rem}
+.titletext{font-weight:580;white-space:nowrap}.mobileword{align-items:center;gap:7px;font-size:1.1rem;letter-spacing:-.035em}.mobileword .logo{width:26px;height:26px}
+.slash{color:#c4c4c0;font-weight:300}
+.crumbtitle{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--muted);font-size:.9rem}
+.backhome{font-size:.9rem;color:var(--muted);white-space:nowrap;flex-shrink:0}
+.backhome:hover{color:var(--red)}
+.topactions{gap:13px;flex:none}
+.grantflag{font-size:.825rem;gap:6px;color:#35745f;background:#f1f7f3;padding:8px 10px;border-radius:10px}
+.grantflag:hover{background:#e2f2e8}
+.cordisbtn{min-height:38px;padding:0 14px 0 12px;gap:8px;letter-spacing:-.012em;font-weight:570;color:#453d37;border-radius:11px;background:#fff;border:1px solid #deded9;box-shadow:0 1px 3px #27190609}
+.cordisbtn svg{color:var(--red)}
+.cordisbtn:hover{background:#fdf7f4;border-color:#e1b2a8;color:var(--red)}
+.surface{display:flex;flex-direction:column;flex:1;min-height:0;min-width:0;position:relative}
+.landing{display:flex;flex:1;min-height:0;overflow:auto;flex-direction:column;align-items:center;padding:12px 32px clamp(18px,7.4vh,94px)}
+.focusgroup{width:min(100%,746px);margin:auto;display:flex;flex-direction:column;align-items:center}
+.panorama{display:block;width:100%;height:auto;overflow:visible;user-select:none;pointer-events:none}
+.panorama.home{width:min(92%,clamp(365px,36vw,492px));margin-bottom:14px}
+.focusgroup h1{font-size:clamp(1.85rem,2.35vw,2.35rem);font-weight:580;line-height:1.35;letter-spacing:-.03em;text-align:center;margin:0 0 30px 12px}
+.composer{background:var(--paper);width:100%;border:1px solid #dcdcd6;border-radius:23px;padding:18px 16px 14px;box-shadow:0 8px 28px #3f32100a,0 2px 5px #2c220808,0 1px 1px #31270205;transition:border-color .16s,box-shadow .16s}
+.composer:focus-within{border-color:#babbb3;box-shadow:0 8px 26px #3320000d,0 1px 4px #43330b09}
+#message,#message:focus{width:100%;border:0;outline:0;resize:none;padding:1px 6px 0;margin:0 0 17px;line-height:1.6;min-height:54px;font-size:1.03rem;box-shadow:none;background:transparent;border-radius:0}
+#message::placeholder{color:#797b76}
+.composebar,.composeleft,.composeright,.composecontext,.composecontext>span,.deskfoot,.deskfoot button,.agent-name{display:flex;align-items:center;min-width:0}
+.composebar,.deskfoot{justify-content:space-between}
+.composebar{gap:6px}
+.composeleft{gap:8px}
+.composeright{gap:12px}
+.ib.plus{width:34px;height:34px;border:1px solid #e3e3de;border-radius:50%;color:#585953}
+.compcontrol,.agent-name{min-height:34px;font-size:.875rem;gap:7px;color:#5c5e58;border-radius:9px;padding:6px 9px;white-space:nowrap}
+.compcontrol{background:#f5f5f3;color:#50524d}
+.compcontrol:hover,.agent-name:hover{background:#efefec}
+.compcontrol.scoped{background:#eff6f2;color:var(--green)}
+.agent-name{font-weight:460;color:#595b56;padding-right:4px}
+.agent-name .icon:first-child{color:#aa5744}
+.ib.send{width:38px;height:38px;border-radius:50%;background:var(--red);color:#fff}
+.ib.send:hover,.ib.send.ready{background:var(--deepred)}
+.composecontext{justify-content:space-between;padding:0 4px 9px;font-size:.875rem;color:var(--red)}
+.composecontext span{gap:6px}
+.quickskills,.chiplane,.cites,.lineactions,.caseselect{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.quickskills{justify-content:center;margin-top:22px}
+.quickskills button,.chip,.cites button{font-size:.875rem;color:#4d504b;display:inline-flex;min-height:38px;background:#fff;gap:8px;padding:8px 15px;border-radius:20px;border:1px solid var(--line);font-weight:450}
+.quickskills .qs span{display:grid;place-items:center}
+.qs0 .icon,.qs0 .micon{color:#b45b38}
+.qs1 .icon,.qs1 .micon{color:#487b71}
+.qs2 .icon,.qs2 .micon{color:#596e98}
+.deskfoot{min-height:50px;padding:4px 26px 16px;gap:12px;flex:none;position:relative;justify-content:center}
+.deskfoot button{gap:6px;font-size:.8rem;color:#696c66;padding:6px;border-radius:8px}
+.deskfoot button:hover{background:var(--hover);color:var(--body)}
+.deskfoot .help{position:absolute;right:24px;font-size:.82rem;color:#747672}
+.conversation{flex:1;min-height:0;overflow:auto;padding:22px 32px 25px}
+.talkwidth,.replybox{margin:0 auto;width:min(100%,760px)}
+.turn{display:grid;gap:28px;margin:0 0 28px}
+.qline{display:flex;justify-content:flex-end}
+.qline>span{white-space:pre-wrap;overflow-wrap:anywhere;max-width:86%;background:#f3f3ef;padding:12px 18px;color:#343731;border-radius:18px 18px 5px 18px;line-height:1.75}
+.respondent{display:flex;align-items:center;gap:9px;font-weight:560;font-size:.91rem}
+.respondent>.badge{margin-left:4px}
+.agentmark{border-radius:9px;background:var(--rosy);color:var(--red);width:28px;height:28px;display:grid;place-items:center}
+.replytext{margin:11px 0 0 37px;color:#31342f;line-height:1.85;overflow-wrap:anywhere;white-space:pre-wrap}
+.replytext p{margin-top:10px}
+.cites{margin:17px 0 0 37px;gap:8px}
+.cites button{color:var(--muted);border-radius:8px;font-size:.8rem;min-height:32px;padding:5px 8px;background:var(--warm)}
+.chiplane{margin:0 0 8px 37px;gap:8px}
+.chip{color:#484945;border-radius:10px;padding:8px 11px}
+.chip .icon{color:var(--muted);width:16px;height:16px}
+.replybox{width:min(calc(100% - 64px),760px);padding:0 0 6px}
+.replybox .composer{padding-top:13px;padding-bottom:11px}
+.replybox #message{min-height:45px;margin-bottom:6px}
+
+
+
+.scrim,.navshade{display:flex;justify-content:flex-end;position:fixed;inset:0;background:#24272036;z-index:10;animation:shade .16s ease-out}
+.scrim.centered{justify-content:center;align-items:center;padding:20px}
+.sheet{display:flex;flex-direction:column;width:min(468px,100%);max-height:100%;height:100%;background:#fff;box-shadow:-16px 0 62px #23211d0e;outline:none;animation:slide .18s ease-out}
+.sheet.modal{border-radius:22px;width:min(480px,100%);height:auto;max-height:min(90dvh,850px);box-shadow:0 22px 100px #0a0f1424;overflow:hidden;animation:appear .16s ease-out}
+.sheet.editsheet{width:min(555px,100%)}
+@keyframes shade{from{background:#24272000}}
+@keyframes slide{from{transform:translateX(24px);opacity:.4}}
+@keyframes appear{from{transform:translateY(6px);opacity:.6}}
+.panelhead,.panelbottom,.tabs,.panelhead>div,.sampletitle,.sampleactions,.apphead,.sectionhead,.data-row,.manage-row,.menuitem,.authorcard,.pinrow,.fingerprint>div:first-child,.inputicon,.logrow,.samplecode,.lineactions,.scoperow,.choice,.rights>div,.callout,.checkline,.bookchoices,.stagerow{display:flex;align-items:center}
+.panelhead,.panelbottom{flex:none;justify-content:space-between;gap:14px;background:#fff}
+.panelhead{padding:18px 20px 17px 25px;border-bottom:1px solid var(--line);min-height:64px}
+.panelhead>div{font-weight:600;font-size:1.08rem;gap:10px}
+.panelhead>div svg{color:var(--red)}
+.cordissheet .panelhead{border-bottom:0;padding-bottom:11px}
+.cordissheet .panelhead>div{font-size:1.25rem;letter-spacing:-.03em}
+.panelbottom{border-top:1px solid var(--line);padding:15px 23px max(16px,env(safe-area-inset-bottom));min-height:75px}
+.tabs{gap:24px;flex:none;padding:0 25px;border-bottom:1px solid var(--line)}
+.tabs button{height:44px;border-bottom:2px solid transparent;color:var(--muted);font-size:.9rem;position:relative;top:1px}
+.tabs .selected{border-bottom-color:var(--red);font-weight:570;color:var(--red)}
+.tabs button:hover{color:var(--red)}
+.panelbody{padding:24px 25px 31px;overflow:auto;flex:1 1 auto;overscroll-behavior:contain;min-height:0}
+.panelbody>h3{margin:22px 0 10px}
+.panelbody .sub{color:#686b66}
+.field{display:flex;flex-direction:column;gap:8px;margin:19px 0}
+.field:first-child{margin-top:0}
+.field>span:first-child,.sampletitle b,.menuitem b,.choice b,.logrow strong,.callout strong,.checkline,.fingerprint b{font-weight:530;font-size:.91rem}
+.inputicon{position:relative}
+.inputicon>.icon{position:absolute;left:14px;color:#858780;pointer-events:none}
+.inputicon input{padding-left:42px}
+.urlfield{margin-bottom:14px}
+#pkgUrl{font-size:.93rem;line-height:1.7}
+.inputsection .inspect{min-height:45px}.pastebar:empty{display:none}.pastebar{margin:-7px 0 9px;display:flex;justify-content:flex-end}.pastebar button{padding:5px 8px;font-size:.84rem}.pastebar .icon{width:15px}
+.lockhint{display:flex;align-items:center;justify-content:center;gap:7px;margin:12px 0;color:#777a75;font-size:.8125rem}
+.separate{display:flex;gap:12px;align-items:center;font-weight:500;color:#757872;font-size:.84rem;margin:26px 0 14px}
+.separate:after{content:"";height:1px;background:var(--line);flex:auto}
+.sample{padding:16px;border-radius:15px;border:1px solid var(--line);background:#fafaf8}
+.sampletitle,.sampleactions,.sectionhead,.data-row,.fingerprint>div:first-child{justify-content:space-between;gap:12px}
+.sampletitle b{font-size:1rem}
+.samplecode{gap:7px;background:#fff;border:1px solid #e6e6e1;border-radius:10px;padding:7px 7px 7px 11px;margin:12px 0;justify-content:space-between}
+.samplecode code,.fineprint code,.fingerprint code{overflow-wrap:anywhere;user-select:all;font-size:.825rem;font-family:var(--mono);color:#41443f}
+.samplecode code{min-width:0}.sample .samplecode{padding:12px}
+.samplecode .ib{width:27px;height:27px}
+.sampleactions{justify-content:flex-end;gap:4px}
+.sampleactions .plain{color:#646662}
+.sampleactions .icon{width:15px}
+.sampleactions .soft{color:var(--red);border-color:#e6d6cf}
+.others{margin:6px 0 13px}
+.others summary,.moreinfo summary{display:flex;justify-content:space-between;align-items:center;list-style:none;padding:13px 1px;color:#545750;font-size:.875rem}
+.others summary::-webkit-details-marker,.moreinfo summary::-webkit-details-marker{display:none}
+.others[open] summary .icon,.moreinfo[open] summary .icon{transform:rotate(180deg)}
+.others .sample{margin-bottom:12px}
+.others+.hint{border-top:1px solid var(--line);padding-top:16px;color:#757872;line-height:1.8}
+.infobox,.fingerprint,.retained{border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:16px 0;background:#fbfbf9}
+.apphead{gap:12px}
+.apphead>div{flex:1}
+.apphead h2{font-size:1.18rem}
+.apphead p.sub{font-size:.84rem;margin-top:1px}
+.appicon{display:inline-grid;place-items:center;flex:none;border-radius:7px;width:24px;height:24px;box-shadow:0 1px 2px #39372e10}
+.appicon.lg{width:45px;height:45px;border-radius:13px}
+.appicon.notes,.bookglyph,.notebadge{background:#e4efe8;color:#2a6b55}
+.appicon.shop{background:#e0eff6;color:#2c647b}
+.appicon.game{background:#f3e6cf;color:#87592c}
+.appicon.xenda{background:#e5edfa;color:#345f9a}
+.appdesc{margin-top:15px;font-size:.92rem;color:var(--body)}
+.data-row{min-height:31px;padding:5px 0;font-size:.89rem;gap:14px;align-items:flex-start}
+.data-row>span:first-child{color:var(--muted);flex:none}
+.data-row strong{font-weight:500;overflow-wrap:anywhere;text-align:right}
+.moreinfo{margin:-11px 0 13px;border-bottom:1px solid var(--line)}
+.moreinfo summary{color:#6b6f68}
+.fineprint{padding:0 3px 12px;color:var(--muted);font-size:.84rem}
+.fineprint code{display:block;margin:3px 0 10px;color:var(--body)}
+.review>h3{margin-top:16px}
+.rights{display:grid;gap:10px;color:var(--body);font-size:.91rem;line-height:1.65}
+.rights>div,.callout,.logrow,.checkline{gap:10px;align-items:flex-start}
+.rights .icon,.callout .icon,.logrow .icon{margin-top:3px;color:var(--green)}
+.rights .icon{flex:none}
+.rights>div:nth-child(3) .icon,.bookchoices+.rights>div:nth-child(2) .icon{color:#797b76}
+.fingerprint{margin:20px 0 0;padding-top:10px}
+.fingerprint>code{font-size:.94rem;letter-spacing:.04em}
+.fingerprint>div:first-child{margin-bottom:3px}
+.fingerprint .textbtn{font-size:.82rem}
+.fingerprint .textbtn .icon{width:15px}
+.checkline{gap:9px;margin-top:13px;cursor:pointer;font-weight:420;font-size:.875rem}
+.checkline input{margin-top:3px}
+.pinerror:not(:empty){margin-top:8px;font-size:.83rem;color:var(--red)}
+.authorcard{margin:10px 0;gap:5px;align-items:flex-start;flex-direction:column;border-left:3px solid #b1cabe;padding:8px 10px;background:#f2f7f4;font-size:.82rem}
+.authorcard p{color:var(--muted)}
+.callout{padding:14px;border-radius:12px;border:1px solid #ebece6;background:#f7f7f4;margin:17px 0;gap:11px;color:#434641}
+.callout p{color:inherit;font-size:.86rem;opacity:.91;margin-top:4px;line-height:1.65}
+.callout strong{font-weight:570}
+.callout .icon{color:inherit}
+.callout.good{border-color:#dfeee4;background:#f1f8f3;color:#34634e}
+.callout.warn{border-color:#f1e8d3;background:#fff8eb;color:#885919}
+.callout.dangerbox{border-color:#f3dfda;background:#fdf1ee;color:#9d3329}
+.quoteamount{background:#f7f7f3;padding:19px;border-radius:14px;margin-top:20px;color:var(--body)}
+.quoteamount strong{font-size:2rem;margin-right:4px;letter-spacing:-.025em}
+.quoteamount small{display:block;font-size:.8rem;color:var(--muted);margin-top:4px}
+.empty{text-align:center;padding:44px 15px 28px}
+.empty .icon{color:#93978c;margin:0 auto 14px}
+.empty button .icon{margin:0;color:var(--body)}
+.empty h3{margin:0 0 8px}
+.empty p{max-width:305px;margin:0 auto 16px}
+.manage-list,.menulist{margin:15px -8px;display:grid;gap:5px}
+.manage-row,.menuitem{width:100%;padding:13px 9px;border-radius:12px;text-align:left;gap:12px;justify-content:flex-start;color:var(--body);min-height:50px}
+.manage-row:hover,.menuitem:hover,.notelink:hover,.booktabs button:hover,.shopfilters button:hover{background:var(--hover)}
+.manage-row .icon:last-child,.menuitem>.icon:last-child{color:#989b94}
+.manage-row>.appicon .icon{color:inherit}
+.manage-row>span:nth-child(2),.menuitem>span:nth-child(2){min-width:0;flex:1;overflow-wrap:anywhere}
+.manage-row small,.menuitem small{margin-top:5px;font-size:.825rem}
+.menuitem .micon{display:grid;place-items:center;min-width:25px;flex:none}
+.settingsmenu,.retained+.menulist{border-top:1px solid var(--line);margin-top:23px;padding-top:9px}
+.retained{margin-top:25px;padding:16px}
+.retained p{margin:9px 0 2px;color:var(--body)}
+.retained .hint{margin:6px 0 13px;color:var(--muted);font-size:.85rem}
+.actionstack,.opgroup{display:grid;gap:10px}
+.loglist{margin-top:17px}
+.logrow{font-size:.91rem;line-height:1.55;padding:16px 0;border-bottom:1px solid var(--line)}
+.logrow>div{flex:1}
+.logrow p{margin-top:4px;color:#70746c;font-size:.84rem}
+.logrow time{font-size:.78rem;white-space:nowrap;color:var(--muted);margin-top:2px;font-variant-numeric:tabular-nums}
+.logrow.deny .icon,.logrow.deny strong{color:var(--red)}
+.logrow.change .icon{color:#797d77}
+.bookchoices{flex-direction:column;gap:10px;margin:20px 0}
+.choice,.candidate{display:flex;align-items:center;border:1px solid #dedfd9;width:100%;padding:13px;border-radius:13px;gap:13px;justify-content:flex-start}
+.choice.chosen,.casebtn.chosen{border-color:#be6657;background:#fffbf9}
+.bookglyph{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:10px}
+.choice:nth-child(2) .bookglyph{color:#7d5684;background:#f1e9f2}
+.radio{flex:none;margin-left:auto;width:18px;height:18px;border-radius:50%;border:1px solid #c5c7c1;background:#fff}
+.chosen>.radio{border:5px solid var(--red)}
+.authorizesheet .hint{margin-top:19px}
+.guideitems{padding:0;margin:23px 0;display:grid;gap:16px;list-style:none;counter-reset:order}
+.guideitems li{counter-increment:order;position:relative;padding-left:35px;font-size:.94rem}
+.guideitems li:before{content:counter(order);display:grid;place-items:center;width:23px;height:23px;position:absolute;left:0;top:1px;border-radius:50%;font-size:.78rem;font-weight:550;color:var(--red);background:var(--rosy)}
+.guideitems p{margin-top:4px;font-size:.875rem}
+.explainlist h3{margin:20px 0 8px}
+.explainlist p{font-size:.91rem;color:#575b53}
+.caseselect{margin:18px 0 8px;gap:7px}
+.casebtn{min-height:36px;padding:8px 12px;border-radius:9px;font-size:.875rem}
+.casebtn.chosen{color:var(--red)}
+.skillmenu .micon{width:38px;height:38px;display:grid;place-items:center;border-radius:10px;background:#f4f4f1}
+.blank{padding:20px;text-align:center}
+#toasts{position:fixed;bottom:max(27px,calc(14px + env(safe-area-inset-bottom)));z-index:50;left:50%;transform:translateX(-50%);max-width:calc(100vw - 24px);width:max-content;pointer-events:none}
+.toast{display:flex;align-items:center;gap:9px;background:#262822f2;color:#fff;padding:12px 18px;border-radius:13px;box-shadow:0 8px 35px #13170b20;font-size:.89rem;animation:appear .2s ease-out}
+
+.downloadlink{display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;line-height:1.5}
+.downloadlink:focus-visible{outline:3px solid #bf4f3f70;outline-offset:3px}
+#exportText{font: .89rem/1.75 var(--mono);padding:14px;white-space:pre-wrap;word-break:break-word}
+
+
+
+.notesView .topline,.shopView .topline,.gameView .topline,.xendaView .topline{border-bottom:1px solid var(--line);height:66px}
+.noteswrap,.scrollapp{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
+.noteswrap{display:flex;flex-direction:column}
+.notetop,.notetools,.booktabs,.notelink,.notelabel,.papertop,.paperinfo,.task,.paperend,.panel-title,.scopebottom,.storebrand,.storefoot,.shopprice,.enterprisehead,.businessfoot,.gamebar,.gamebuttons{display:flex;align-items:center;gap:10px}
+.notetop{padding:13px clamp(18px,2.1vw,36px);border-bottom:1px solid var(--line);justify-content:space-between;flex:none}
+.booktabs{gap:3px}
+.booktabs button,.shopfilters button{padding:9px 13px;border-radius:9px;color:#62655d;font-size:.9rem;white-space:nowrap}
+.booktabs button small{margin-left:3px;font-size:.78rem;font-variant-numeric:tabular-nums;color:#797e75}
+.booktabs button.chosen{background:#e9f2ec;color:#235743;font-weight:550}
+.notetools button{font-size:.875rem;min-height:36px;padding:7px 12px}
+.notelayout{display:grid;grid-template-columns:clamp(166px,14vw,216px) minmax(0,1fr) clamp(225px,18vw,276px);flex:1;min-height:0}
+.notelist{display:flex;flex-direction:column;padding:22px 12px 18px;border-right:1px solid var(--line);background:#fdfdfb;overflow:auto}
+.notelist .grouptitle{margin-bottom:8px;padding-left:10px}
+.notelink{padding:11px 10px;flex-shrink:0;font-size:.89rem;border-radius:9px;color:#5c6059;justify-content:flex-start;margin-bottom:3px}
+.notelink span{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.notelink.chosen{background:#eeefeb;color:#252b25;font-weight:520}
+.notelabel,.paperend{font-size:.79rem;color:#7c8078;gap:6px}
+.notelabel{margin-top:auto;padding:24px 5px 3px}
+.paper{--pad:clamp(19px,3.25vw,68px);padding:0 var(--pad) 50px;min-width:0;overflow:auto;overflow-wrap:anywhere}
+.papercover{height:clamp(97px,15vh,165px);background:linear-gradient(#f1f4ec,#e6eee5);display:flex;align-items:flex-end;justify-content:center;overflow:hidden;margin:0 calc(-1 * var(--pad));position:relative}
+.papercover.private{background:#f6ece2}
+.papercover .panorama{width:100%;min-width:392px;max-width:min(710px,65vh);transform:translateY(9%)}
+.papertop{justify-content:space-between;margin-top:-24px;position:relative;margin-bottom:12px}
+.notebadge{width:56px;height:56px;border:4px solid #fff;border-radius:16px;display:grid;place-items:center;background:#eff4e9}
+.papertop button{margin-top:30px;font-size:.86rem;color:var(--muted);min-height:34px;padding:6px 9px}
+.papertop button .icon{width:15px}
+.paper h1{font-size:clamp(1.65rem,2.2vw,2.1rem);letter-spacing:-.03em}
+.paperinfo{margin:15px 0 21px;gap:12px;color:var(--muted);font-size:.825rem}
+.paper p{white-space:pre-wrap;font-size:1rem;line-height:1.9;color:#42443e}
+.notelead{padding:10px 14px;border-left:3px solid #85a390;background:#f5f8f4;margin-bottom:17px}
+.notelead:empty,.notebody:empty{display:none}
+.paper h3{margin:24px 0 11px;font-size:1.1rem}
+.tasks{display:grid;gap:10px}
+.task{font-size:.96rem;cursor:pointer;line-height:1.75}
+.task input{accent-color:#3c7964}
+.task.done{color:#878b82;text-decoration:line-through}
+.paperend{margin-top:34px;border-top:1px solid var(--line);padding-top:17px}
+.noteagent{border-left:1px solid var(--line);padding:21px 19px 26px;overflow:auto}
+.panel-title{gap:8px;font-size:.96rem}
+.panel-title>.icon{color:var(--red)}
+.panel-title .ib{margin-left:auto}
+.scoperow{border-radius:12px;background:#f6f6f3;padding:13px 11px;gap:9px;margin:18px 0 14px;font-size:.89rem}
+.scoperow>span{color:#73776e}
+.scoperow.allowed{background:var(--tint);color:#285f49}
+.scoperow.allowed>span{color:var(--green)}
+.noteagent .hint{font-size:.88rem;margin:8px 0 18px}
+.noteagent button.wide{padding:10px;font-size:.88rem}
+.noteagent>.textbtn{margin-top:7px}
+.shortverb{display:none}.scopebottom{margin-top:13px;justify-content:space-between;gap:5px}
+.scopebottom button{font-size:.85rem;padding:6px}
+.scopebottom button:first-child{color:var(--muted)}
+.scrollapp{padding:clamp(20px,3.1vw,50px)}
+.appwidth{width:min(1060px,100%);margin:0 auto}
+.shophero{display:flex;align-items:center;position:relative;min-height:190px;background:#edf4f5;border-radius:20px;overflow:hidden;color:#204c58;padding:28px 36px}
+.shophero>div{position:relative}
+.shophero .panorama{position:absolute;right:-3%;bottom:-8%;width:76%;max-width:725px}
+.storebrand,.eyebrow{font-size:.875rem;font-weight:570}
+.shophero h1{font-family:var(--serif);font-size:2.4rem;letter-spacing:.05em;margin:8px 0}
+.shophero p{font-size:.95rem}
+.shopfilters{display:flex;gap:8px;margin:20px 0}
+.shopfilters button.active{background:#e5efef;color:#154c56;font-weight:550}
+.shopitems{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.shopcard{border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.shopvisual{height:125px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.shopvisual .panorama,.officepic{width:140%;min-width:380px;height:auto;transform:translateY(9%);flex:none}
+.shopcard.game .shopvisual{background:#f6eddc}
+.shopcard.notes .shopvisual{background:#edf3ed}
+.shopcard.xenda .shopvisual{background:#edf2f8}
+.shopinfo{display:flex;flex:1;flex-direction:column;gap:13px;padding:18px;min-width:0}
+.shopinfo>p{color:var(--muted);font-size:.91rem;line-height:1.7}
+.shopprice{justify-content:space-between;margin-top:auto}
+.shopprice .badge{white-space:normal}
+.storefoot,.businessfoot{margin-top:26px;color:var(--muted);font-size:.84rem;line-height:1.7}
+.gameapp{background:#f6efdf;padding:clamp(18px,3vw,50px);color:#3c493d}
+.gamecard{max-width:1050px;margin:auto;border:1px solid #c7bea8;padding:clamp(16px,2vw,30px);outline:1px solid #c7bea8;outline-offset:5px}
+.gamebar,.gamehint{justify-content:space-between;font-size:.825rem;color:#686959}
+.gametitle{text-align:center;margin-top:12px;font-family:var(--serif)}
+.gametitle h1{font-size:clamp(2.5rem,4vw,4.1rem);letter-spacing:.28em;margin-left:.28em;font-weight:700}
+.gametitle p{margin-top:8px;color:#9e5738;font-size:.96rem;letter-spacing:.24em;text-indent:.24em}
+.gamemountains{margin:-4% -3% 1%}
+.gamebody{max-width:480px;margin:0 auto;text-align:center;padding:0 8px 10px}
+.stagerow{display:flex;justify-content:space-between;align-items:center;gap:14px;font-size:1rem;font-weight:600}
+.stagerow small{font-weight:450}
+.gamebody progress{width:100%;height:8px;accent-color:#45684c}
+.gamepoem{font-family:var(--serif);font-size:1.12rem;margin:20px 0;line-height:1.8}
+.gamebuttons{justify-content:center;gap:14px}
+.gameaction{font-size:.9rem;background:#344c41;border-radius:5px;color:#fbf2e2;padding:11px 19px;border:1px solid #344c41}
+.gameaction+.gameaction{color:#384c3c;background:transparent}
+.gameaction:hover{background:#46614a;color:#fff6e8}
+.gamehint{margin-top:20px}
+.enterprise{background:#f5f7fa}
+.enterprisehead,.businessfoot{justify-content:space-between;gap:16px}
+.enterprisehead{margin:15px 0 26px;color:#253e61}
+.eyebrow{color:#577295;letter-spacing:.04em}
+.enterprisehead h1{margin:9px 0;font-size:1.8rem}
+.enterprisehead p{color:#66778b;font-size:.94rem}
+.enterprisehead .badge{background:#e3ebf5;color:#385780}
+.statcards,.candidategrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.statcards>div,.businesscase{border-radius:16px;padding:22px;background:#fff;border:1px solid #e3e7ee}
+.statcards>div{display:grid;gap:5px;color:#4b6381;font-size:.9rem}
+.statcards b{font-size:1.85rem;color:#263955}
+.statcards small,.candidate small{color:#647892;font-size:.82rem}
+.businesscase{margin-top:20px;padding:27px}
+.businesscase h2{font-size:1.08rem;margin-bottom:17px}
+.candidate{color:#2b4262;gap:10px}
+.candidate.chosen{border-color:#557396;background:#f4f8fd}
+.candidate.chosen .radio{border-color:#557396}
+.businesscase .callout{margin-top:23px}
+
+
+
+@media(min-width:1650px){
+ .focusgroup{width:min(100%,808px)}.topline{padding-inline:37px}.panorama.home{width:515px}
+}
+@media(max-width:1190px){
+ .notelayout{grid-template-columns:minmax(0,1fr) 238px;grid-template-rows:auto 1fr}
+ .notelist{grid-row:1;grid-column:1 / -1;display:flex;flex-direction:row;align-items:center;gap:5px;overflow-x:auto;white-space:nowrap;padding:8px 20px;border-bottom:1px solid var(--line);border-right:0}
+ .notelist .grouptitle,.notelist .notelabel{display:none}
+ .notelink{font-size:.855rem;margin:0;padding:8px 11px;max-width:235px}
+ .shopitems{gap:12px}.shopinfo{padding:15px}.shopcard .appicon{width:39px;height:39px}
+ .shopcard .apphead{gap:9px}.shopcard h2{font-size:1rem}.shopinfo .wide{font-size:.85rem;padding-inline:6px}
+ .statcards>div{padding:16px}.candidategrid{gap:9px}.candidate{gap:7px;padding:11px}
+ .agent-name{font-size:.84rem}
+}
+@media(max-width:990px){
+ :root{--railw:209px}
+ .railinner{padding-inline:11px}
+ .brandline{padding-inline:17px 10px}.topline{padding:0 19px}
+ .navitem,.appjump,.threadjump{gap:9px}
+ .newchat,.navitem,.appjump{font-size:.89rem}
+ .notetop{padding:11px 15px}.notetools{gap:5px}.notetools .exportshort{display:none}
+ .shopitems{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .shophero{padding:21px;min-height:156px}
+ .shophero .panorama{width:72%}.shophero h1{font-size:2rem}
+ .chiplane,.cites{margin-left:0}
+ .quickskills{gap:7px}
+ .quickskills button{font-size:.84rem;padding:8px 12px;gap:6px}
+ .deskfoot .help span{display:none}
+ .compcontrol.scoped span{max-width:65px;overflow:hidden;text-overflow:ellipsis}
+ .candidategrid{grid-template-columns:1fr}.candidate{padding:12px 15px}
+ .noteagent{padding:15px}
+ .notelayout{grid-template-columns:minmax(0,1fr) 214px}
+ .notetools button{padding:7px 9px}
+ .booktabs button{padding:8px 10px}
+ .noteagent .scopebottom{gap:2px}
+}
+@media(max-width:860px){
+ :root{--railw:200px}
+ .notelayout{display:flex;flex-direction:column;overflow:auto;min-height:0}
+ .notelist{order:0;flex:none;padding:8px 13px;max-width:100%}
+ .noteagent{order:1;flex:none;border:0;border-bottom:1px solid var(--line);padding:15px 20px;display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px;row-gap:8px}
+ .panel-title{justify-self:start}.panel-title .ib{width:28px;height:28px;margin-left:5px}
+ .scoperow{margin:0;padding:7px 10px;justify-self:end;grid-row:1;grid-column:2;font-size:.82rem}
+ .scoperow small{display:none}
+ .scoperow .icon{width:15px;height:15px}
+ .noteagent .hint{display:none}
+ .noteagent .opgroup{display:flex;flex-wrap:wrap;gap:7px;grid-column:1 / -1}
+ .opgroup button.wide{width:auto;min-height:36px;font-size:.83rem;padding:7px 10px}
+ .noteagent button.wide{min-height:36px;padding:8px 9px}
+ .scopebottom{margin:0;grid-column:1 / -1;justify-content:flex-start}
+ .scopebottom button{font-size:.84rem}
+ .noteagent>.textbtn{margin:0}
+ .paper{order:2;overflow:visible;flex:none;--pad:24px}
+ .papercover .panorama{max-width:530px}
+ .compcontrol:not(.scoped):has(span) span{display:none}
+ .brand span{font-size:1.3rem}
+ .appframe .agent-name span{display:none}
+}
+@media(max-width:760px){
+ :root{--top:61px}
+ .desk{display:none!important}.onlyMobile{display:inline-flex!important}
+ .appframe,.appframe.mini{display:block}
+ .workspace{height:100%}
+ .rail,.mini .rail{position:fixed;inset:0 auto 0 0;width:min(302px,85vw);z-index:8;transform:translateX(-105%);visibility:hidden;box-shadow:10px 0 40px #0e1c1e0d}
+ .rail.show,.mini .rail.show{transform:translateX(0);visibility:visible;animation:appear .14s ease}
+ .navshade{z-index:7;border-radius:0;width:100%}
+ .brandline{padding:0 14px 0 23px}.railinner{padding-inline:14px}
+ .navitem,.threadjump,.appjump{min-height:44px}.siderow .rowact{opacity:1;background:transparent;width:34px;height:34px}
+ .threadjump,.appjump{padding-right:36px!important}
+ .newchat kbd,.navitem kbd{display:none}
+ .railfoot{padding-bottom:max(13px,env(safe-area-inset-bottom))}
+ .topline,.notesView .topline,.shopView .topline,.gameView .topline,.xendaView .topline{height:var(--top);padding:0 16px 0 11px;gap:6px}
+ .crumbs{font-size:.91rem;gap:7px;flex:1}
+ .crumbs .onlyMobile{margin-right:2px}
+ .crumbtitle,.crumbs .titletext+.slash,.crumbs .backhome span{display:none}
+ .topactions{gap:7px}
+ .grantflag{width:32px;height:34px;justify-content:center;padding:0}
+ .grantflag span{display:none}
+ .cordisbtn{font-size:.89rem;padding:0 11px 0 10px;min-height:36px;gap:6px}
+ .cordisbtn>svg{width:18px}
+ .landing{padding:12px 20px clamp(20px,7vh,75px)}
+ .focusgroup h1{margin:0 0 25px 8px;font-size:clamp(1.58rem,5.9vw,1.98rem)}
+ .panorama.home{width:min(98%,410px);margin-bottom:15px}
+ .deskfoot{padding:6px 18px max(15px,env(safe-area-inset-bottom))}
+ .deskfoot .help{right:12px;padding:9px}
+ .deskfoot .help .icon{width:18px;height:18px}
+ .composer{padding:16px 13px 12px;border-radius:20px}
+ .composeleft,.composeright{gap:5px}
+ #message{font-size:1rem;padding:0 4px;min-height:57px;margin-bottom:14px}
+ .compcontrol,.agent-name{font-size:.865rem;gap:6px;padding:6px 8px}
+ .agent-name{padding:6px 3px}.appframe .agent-name span{display:inline}
+ .replybox{width:calc(100% - 34px);padding:0}
+ .conversation{padding:18px 21px 20px}.replytext{margin-left:0;font-size:.97rem}
+ .replybox .composer{padding:12px 12px 10px}
+ .qline>span{font-size:.94rem;max-width:91%}.replytext p{margin-top:8px}
+ .turn{gap:21px}.chiplane .chip{font-size:.83rem;gap:6px;padding:8px 10px}
+ .quickskills{gap:8px;margin-top:18px}
+ .quickskills button{padding:8px 12px}
+ .noteagent{padding:13px 18px}.notetop{padding:11px 14px}
+ .booktabs button{font-size:.87rem;padding:8px}
+ .booktabs button small{display:none}
+ .paper{--pad:22px;padding-bottom:42px}
+ .shophero .panorama{width:74%;right:-4%}
+ .statcards{gap:10px}.statcards>div{padding:13px}.statcards small{font-size:.78rem}
+ .businesscase{padding:18px}.businessfoot{flex-wrap:wrap}
+ .gamemountains{margin:0 -5% 12px}.gameapp{padding:20px}.gamecard{padding:14px}
+ .gametitle{margin-top:22px}.gamepoem{font-size:1rem}
+ .scrollapp{padding-bottom:max(26px,env(safe-area-inset-bottom))}
+}
+@media(max-width:520px){
+ .scrim,.scrim.centered{padding:0;align-items:flex-end}
+ .sheet,.sheet.modal{width:100%;height:auto;max-height:min(95dvh,100%);border-radius:20px 20px 0 0;animation:appear .16s ease}
+ .sheet:not(.modal){height:94dvh}
+ .sheet.modal{max-height:94dvh}
+ .panelbody{padding:20px 19px 28px}
+ .panelhead{padding:13px 14px 12px 19px;min-height:57px}
+ .panelbottom{padding:13px 18px max(16px,env(safe-area-inset-bottom));min-height:68px}
+ .panelbottom button{font-size:.9rem;min-height:42px}
+ .tabs{padding-inline:19px;gap:20px}
+ .tabs button{font-size:.88rem}
+ .inputicon input,#pkgUrl{font-size:1rem}
+ .sample{padding:14px}
+ .sheet h2{font-size:1.17rem}
+ .samplecode code{font-size:.8rem}
+ .bookchoices+.rights{font-size:.9rem}
+ .field>span:first-child,.sampletitle b,.menuitem b,.choice b,.logrow strong,.callout strong,.checkline,.fingerprint b{font-size:.9rem}
+ .landing{padding-inline:15px}
+ .appframe .agent-name span{display:none}
+ .appframe .agent-name{gap:3px}
+ .compcontrol.scoped span{display:none}
+ .quickskills{gap:6px;width:100%;flex-wrap:nowrap}
+ .quickskills button{flex:1 1 auto;min-height:37px;padding:8px 7px;gap:6px;font-size:.835rem;white-space:nowrap;max-width:120px}
+ .quickskills button .icon{width:16px}
+ .deskfoot button{font-size:.76rem}
+ .notetop{gap:5px;padding-inline:11px}
+ .booktabs button{padding:7px;gap:5px}
+ .notetools .soft{gap:3px;font-size:.82rem;padding:7px 8px}
+ .booktabs .icon,.notetools .icon{width:15px;height:15px}
+ .notelink{padding:7px 9px;font-size:.825rem;gap:6px}
+ .noteagent{padding:12px 15px;column-gap:7px;row-gap:9px}
+ .noteagent>.wide{font-size:.84rem}
+ .panel-title{gap:6px;font-size:.89rem}
+ .panel-title .ib{margin-left:0}
+ .scoperow{gap:6px;padding:6px 7px;white-space:nowrap;font-size:.77rem}
+ .opgroup button.wide{flex:1;white-space:normal;min-width:80px;font-size:.81rem;padding:8px 5px;gap:4px}
+ .opgroup button .icon{display:none}
+ .paper{--pad:19px}.paper h1{font-size:1.6rem}
+ .paper p{font-size:.965rem}
+ .papercover{height:109px}
+ .papercover .panorama{min-width:384px}
+ .paperinfo{margin-top:12px;margin-bottom:18px}
+ .shopitems{grid-template-columns:1fr}
+ .shophero{padding:18px;min-height:200px;align-items:flex-start}
+ .shophero .panorama{width:95%;right:-4%;bottom:-6%}
+ .shophero p{font-size:.86rem}
+ .shophero h1{font-size:1.75rem;margin:4px 0}
+ .shopinfo{padding:16px}.shopfilters{gap:4px;margin:13px 0}
+ .shopfilters button{font-size:.85rem;padding:8px 11px}
+ .scrollapp{padding-inline:16px}
+ .gameapp{padding:21px}.gamebar{font-size:.76rem}
+ .gameaction{font-size:.8rem;padding:9px 7px;white-space:normal}
+ .gamebuttons{gap:8px}
+ .enterprisehead{align-items:flex-start;flex-direction:column;gap:10px;margin-top:3px;margin-bottom:18px}
+ .statcards{gap:7px}.statcards>div{padding:12px 9px}
+ .statcards b{font-size:1.5rem}
+ .statcards small{font-size:.76rem}
+ .candidategrid{gap:8px}
+ .businesscase{margin-top:14px;padding:16px}
+ .businessfoot span{font-size:.8rem}
+}
+@media(max-width:370px){
+ .crumbs{gap:5px;font-size:.83rem}
+ .crumbs .onlyMobile{width:26px}
+ .crumbs .backhome,.crumbs .slash{display:none}
+ .cordisbtn{padding:0 9px}
+ .composer .agent-name{display:none}
+ .quickskills button{padding:8px 6px;font-size:.8rem}
+ .quickskills .qs span{display:none}
+ .notetop .notetools .icon,.booktabs .icon,.scoperow .icon{display:none}
+ .notetop .notetools .soft{font-size:.79rem}
+ .panel-title>.icon{display:none}.panel-title{font-size:.83rem}
+ .noteagent>.wide{font-size:.77rem;padding:6px}
+ .qs .icon{width:14px}
+ .scopebottom{flex-wrap:wrap}
+ .caseselect{gap:5px}.casebtn{padding:7px 9px;font-size:.8rem}
+ .tabs{gap:12px}
+ .tabs button{font-size:.84rem}
+ .samplecode code{font-size:.77rem}
+ .apphead h2{font-size:1.06rem}
+ .apphead{gap:8px}
+ .fingerprint .textbtn .icon{display:none}
+}
+@media(max-height:680px){
+ :root{--top:58px}
+ .landing{padding-bottom:14px}
+ .panorama.home{width:min(87%,340px);margin-bottom:9px}
+ .focusgroup h1{font-size:1.65rem;margin-bottom:20px}
+ .quickskills{margin-top:17px}
+ .deskfoot{min-height:40px;padding-bottom:8px}
+ .deskfoot .help{padding:6px}
+ .panelhead{min-height:54px;padding-top:11px;padding-bottom:10px}
+ .sheet.modal{max-height:95dvh}
+}
+@media(max-height:500px){
+ .panorama.home{display:none}.focusgroup h1{font-size:1.35rem;margin-bottom:13px}
+ .landing{padding-top:6px}.quickskills{margin-top:12px}
+ #message{min-height:42px;margin-bottom:7px}
+ .deskfoot{min-height:30px;padding:0 18px 5px}
+ .panelbottom{padding-top:9px;padding-bottom:10px;min-height:55px}
+ .sheet .panelbody{padding-top:12px;padding-bottom:16px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+@media(max-width:860px){
+ .noteagent .hint.distinct{display:block;font-size:.81rem;grid-column:1/-1;margin:0 0 3px}
+ .opgroup button{justify-content:center;text-align:center}
+}
+@media(max-width:520px){
+ .sheet .panelbottom .primary{padding-inline:13px}
+ .notetools .soft,.notetop .booktabs button,.navitem,.profile,.siderow button,.notelink,.panelhead button,.sheet .panelbottom button,.sampleactions button,.quickskills button,.chiplane .chip{min-height:40px}
+ .panelhead .ib{width:39px;height:39px}
+ .navitem,.appjump,.threadjump{min-height:44px}
+ .deskfoot .help{min-height:38px;min-width:38px;justify-content:center}
+ .appframe .agent-name{min-width:35px}
+ .opgroup button.wide{min-height:39px}
+}
+@media(max-width:384px){
+ .opgroup .shortverb{display:inline;white-space:nowrap}
+ .opgroup .normalverb{display:none}
+ .opgroup button.wide{font-size:.8rem;padding:7px 3px}
+ .noteagent{padding-inline:13px}
+}
+@media(hover:none) and (min-width:761px){
+ .siderow .rowact{opacity:1;background:transparent}
+ .threadjump,.appjump{padding-right:32px!important}
+}
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="overlays"></div>
+<div id="toasts" aria-live="polite" aria-atomic="true"></div>
+<noscript>请允许此页面使用 JavaScript 以运行本地交互演示。无需连接互联网。</noscript>
+<script>
+'use strict';
+/*
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+*/
+const ICONS={"PanelLeft":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M9 3v18\"/>","SquarePen":"<path d=\"M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7\"/><path d=\"M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z\"/>","Search":"<path d=\"m21 21-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/>","MessageSquare":"<path d=\"M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z\"/>","Plus":"<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>","BookOpen":"<path d=\"M12 7v14\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/>","BookOpenText":"<path d=\"M12 7v14\"/><path d=\"M16 12h2\"/><path d=\"M16 8h2\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/><path d=\"M6 12h2\"/><path d=\"M6 8h2\"/>","Notebook":"<path d=\"M2 6h4\"/><path d=\"M2 10h4\"/><path d=\"M2 14h4\"/><path d=\"M2 18h4\"/><rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\"/><path d=\"M16 2v20\"/>","AppWindow":"<rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\"/><path d=\"M10 4v4\"/><path d=\"M2 8h20\"/><path d=\"M6 4v4\"/>","Sparkles":"<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\"/><path d=\"M20 2v4\"/><path d=\"M22 4h-4\"/><circle cx=\"4\" cy=\"20\" r=\"2\"/>","Layers":"<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"/><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"/><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"/>","Package":"<path d=\"M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z\"/><path d=\"M12 22V12\"/><polyline points=\"3.29 7 12 12 20.71 7\"/><path d=\"m7.5 4.27 9 5.15\"/>","PackagePlus":"<path d=\"M12 22V12\"/><path d=\"M16 17h6\"/><path d=\"M19 14v6\"/><path d=\"M21 10.535V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l1.675-.955\"/><path d=\"M3.29 7 12 12l8.71-5\"/><path d=\"m7.5 4.27 8.997 5.148\"/>","PackageOpen":"<path d=\"M12 22v-9\"/><path d=\"M15.17 2.21a1.67 1.67 0 0 1 1.63 0L21 4.57a1.93 1.93 0 0 1 0 3.36L8.82 14.79a1.655 1.655 0 0 1-1.64 0L3 12.43a1.93 1.93 0 0 1 0-3.36z\"/><path d=\"M20 13v3.87a2.06 2.06 0 0 1-1.11 1.83l-6 3.08a1.93 1.93 0 0 1-1.78 0l-6-3.08A2.06 2.06 0 0 1 4 16.87V13\"/><path d=\"M21 12.43a1.93 1.93 0 0 0 0-3.36L8.83 2.2a1.64 1.64 0 0 0-1.63 0L3 4.57a1.93 1.93 0 0 0 0 3.36l12.18 6.86a1.636 1.636 0 0 0 1.63 0z\"/>","BadgeCheck":"<path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z\"/><path d=\"m9 12 2 2 4-4\"/>","Check":"<path d=\"M20 6 9 17l-5-5\"/>","CircleCheck":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/>","ShieldCheck":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/>","ShieldAlert":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"M12 8v4\"/><path d=\"M12 16h.01\"/>","ShieldOff":"<path d=\"m2 2 20 20\"/><path d=\"M5 5a1 1 0 0 0-1 1v7c0 5 3.5 7.5 7.67 8.94a1 1 0 0 0 .67.01c2.35-.82 4.48-1.97 5.9-3.71\"/><path d=\"M9.309 3.652A12.252 12.252 0 0 0 11.24 2.28a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1v7a9.784 9.784 0 0 1-.08 1.264\"/>","Lock":"<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/>","LockKeyhole":"<circle cx=\"12\" cy=\"16\" r=\"1\"/><rect x=\"3\" y=\"10\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M7 10V7a5 5 0 0 1 10 0v3\"/>","Link":"<path d=\"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71\"/><path d=\"M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71\"/>","Link2":"<path d=\"M9 17H7A5 5 0 0 1 7 7h2\"/><path d=\"M15 7h2a5 5 0 1 1 0 10h-2\"/><line x1=\"8\" x2=\"16\" y1=\"12\" y2=\"12\"/>","Copy":"<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/>","ClipboardPaste":"<path d=\"M11 14h10\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v1.344\"/><path d=\"m17 18 4-4-4-4\"/><path d=\"M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 1.793-1.113\"/><rect x=\"8\" y=\"2\" width=\"8\" height=\"4\" rx=\"1\"/>","Eye":"<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>","EyeOff":"<path d=\"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49\"/><path d=\"M14.084 14.158a3 3 0 0 1-4.242-4.242\"/><path d=\"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143\"/><path d=\"m2 2 20 20\"/>","Settings":"<path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>","SlidersHorizontal":"<path d=\"M10 5H3\"/><path d=\"M12 19H3\"/><path d=\"M14 3v4\"/><path d=\"M16 17v4\"/><path d=\"M21 12h-9\"/><path d=\"M21 19h-5\"/><path d=\"M21 5h-7\"/><path d=\"M8 10v4\"/><path d=\"M8 12H3\"/>","Trash2":"<path d=\"M10 11v6\"/><path d=\"M14 11v6\"/><path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\"/><path d=\"M3 6h18\"/><path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\"/>","Power":"<path d=\"M12 2v10\"/><path d=\"M18.4 6.6a9 9 0 1 1-12.77.04\"/>","PowerOff":"<path d=\"M18.36 6.64A9 9 0 0 1 20.77 15\"/><path d=\"M6.16 6.16a9 9 0 1 0 12.68 12.68\"/><path d=\"M12 2v4\"/><path d=\"m2 2 20 20\"/>","Ellipsis":"<circle cx=\"12\" cy=\"12\" r=\"1\"/><circle cx=\"19\" cy=\"12\" r=\"1\"/><circle cx=\"5\" cy=\"12\" r=\"1\"/>","CircleHelp":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/>","Info":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/>","SendHorizontal":"<path d=\"M3.714 3.048a.498.498 0 0 0-.683.627l2.843 7.627a2 2 0 0 1 0 1.396l-2.842 7.627a.498.498 0 0 0 .682.627l18-8.5a.5.5 0 0 0 0-.904z\"/><path d=\"M6 12h16\"/>","X":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","Menu":"<path d=\"M4 5h16\"/><path d=\"M4 12h16\"/><path d=\"M4 19h16\"/>","ChevronRight":"<path d=\"m9 18 6-6-6-6\"/>","ChevronDown":"<path d=\"m6 9 6 6 6-6\"/>","Clock3":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6h4\"/>","History":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/><path d=\"M12 7v5l4 2\"/>","ListChecks":"<path d=\"M13 5h8\"/><path d=\"M13 12h8\"/><path d=\"M13 19h8\"/><path d=\"m3 17 2 2 4-4\"/><path d=\"m3 7 2 2 4-4\"/>","FileText":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/>","FilePlus2":"<path d=\"M11.35 22H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v5.35\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M14 19h6\"/><path d=\"M17 16v6\"/>","FilePenLine":"<path d=\"M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z\"/><path d=\"M14.487 7.858A1 1 0 0 1 14 7V2\"/><path d=\"M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516\"/><path d=\"M8 18h1\"/>","Save":"<path d=\"M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z\"/><path d=\"M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7\"/><path d=\"M7 3v4a1 1 0 0 0 1 1h7\"/>","Download":"<path d=\"M12 15V3\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/>","Database":"<ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\"/><path d=\"M3 5V19A9 3 0 0 0 21 19V5\"/><path d=\"M3 12A9 3 0 0 0 21 12\"/>","HardDrive":"<path d=\"M10 16h.01\"/><path d=\"M2.212 11.577a2 2 0 0 0-.212.896V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5.527a2 2 0 0 0-.212-.896L18.55 5.11A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z\"/><path d=\"M21.946 12.013H2.054\"/><path d=\"M6 16h.01\"/>","CloudOff":"<path d=\"M10.94 5.274A7 7 0 0 1 15.71 10h1.79a4.5 4.5 0 0 1 4.222 6.057\"/><path d=\"M18.796 18.81A4.5 4.5 0 0 1 17.5 19H9A7 7 0 0 1 5.79 5.78\"/><path d=\"m2 2 20 20\"/>","Pin":"<path d=\"M12 17v5\"/><path d=\"M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z\"/>","RotateCcw":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>","RefreshCw":"<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\"/><path d=\"M21 3v5h-5\"/><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\"/><path d=\"M8 16H3v5\"/>","PenLine":"<path d=\"M13 21h8\"/><path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/>","Store":"<path d=\"M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5\"/><path d=\"M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244\"/><path d=\"M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05\"/>","Building2":"<path d=\"M10 12h4\"/><path d=\"M10 8h4\"/><path d=\"M14 21v-3a2 2 0 0 0-4 0v3\"/><path d=\"M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2\"/><path d=\"M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16\"/>","Coins":"<path d=\"M13.744 17.736a6 6 0 1 1-7.48-7.48\"/><path d=\"M15 6h1v4\"/><path d=\"m6.134 14.768.866-.5 2 3.464\"/><circle cx=\"16\" cy=\"8\" r=\"6\"/>","ReceiptText":"<path d=\"M13 16H8\"/><path d=\"M14 8H8\"/><path d=\"M16 12H8\"/><path d=\"M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z\"/>","Sunrise":"<path d=\"M12 2v8\"/><path d=\"m4.93 10.93 1.41 1.41\"/><path d=\"M2 18h2\"/><path d=\"M20 18h2\"/><path d=\"m19.07 10.93-1.41 1.41\"/><path d=\"M22 22H2\"/><path d=\"m8 6 4-4 4 4\"/><path d=\"M16 18a4 4 0 0 0-8 0\"/>","Mountain":"<path d=\"m8 3 4 8 5-5 5 15H2L8 3z\"/>","MountainSnow":"<path d=\"m8 3 4 8 5-5 5 15H2L8 3z\"/><path d=\"M4.14 15.08c2.62-1.57 5.24-1.43 7.86.42 2.74 1.94 5.49 2 8.23.19\"/>","Feather":"<path d=\"M12.67 19a2 2 0 0 0 1.416-.588l6.154-6.172a6 6 0 0 0-8.49-8.49L5.586 9.914A2 2 0 0 0 5 11.328V18a1 1 0 0 0 1 1z\"/><path d=\"M16 8 2 22\"/><path d=\"M17.5 15H9\"/>","NotebookPen":"<path d=\"M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4\"/><path d=\"M2 6h4\"/><path d=\"M2 10h4\"/><path d=\"M2 14h4\"/><path d=\"M2 18h4\"/><path d=\"M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\"/>","ScanSearch":"<path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"m16 16-1.9-1.9\"/>","CircleSlash2":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M22 2 2 22\"/>","CheckCircle":"<path d=\"M21.801 10A10 10 0 1 1 17 3.335\"/><path d=\"m9 11 3 3L22 4\"/>","Lightbulb":"<path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\"/><path d=\"M9 18h6\"/><path d=\"M10 22h4\"/>","LayoutGrid":"<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\"/>","BookA":"<path d=\"M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20\"/><path d=\"m8 13 4-7 4 7\"/><path d=\"M9.1 11h5.7\"/>","PackageCheck":"<path d=\"M12 22V12\"/><path d=\"m16 17 2 2 4-4\"/><path d=\"M21 11.127V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l1.32-.753\"/><path d=\"M3.29 7 12 12l8.71-5\"/><path d=\"m7.5 4.27 8.997 5.148\"/>","ClipboardCheck":"<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"m9 14 2 2 4-4\"/>","BookLock":"<path d=\"M18 6V4a2 2 0 1 0-4 0v2\"/><path d=\"M20 15v6a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20\"/><path d=\"M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H10\"/><rect x=\"12\" y=\"6\" width=\"8\" height=\"5\" rx=\"1\"/>","Headphones":"<path d=\"M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3\"/>"};
+
+// Original linework for the workspace. The illustration is generated on-device.
+function logo(){
+ return `<svg class="logo" viewBox="0 0 36 36" aria-hidden="true">
+ <defs><linearGradient id="wax" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#d94a31"/><stop offset="1" stop-color="#ab2921"/></linearGradient></defs>
+ <rect x="1" y="1" width="34" height="34" rx="10" fill="url(#wax)"/>
+ <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+ <path d="M10.5 19C19 15 18 6 14 7.5c-4.5 1.3-1.5 11-3.9 16.5C9 27 6 25 9 23c3-2 15 6.8 18 .5 1.9-4.3-2.8-5-6.7-1.3l-2.2 2" stroke="#852320" stroke-width="4.1" transform="translate(0 .8)"/>
+ <path d="M10.5 19C19 15 18 6 14 7.5c-4.5 1.3-1.5 11-3.9 16.5C9 27 6 25 9 23c3-2 15 6.8 18 .5 1.9-4.3-2.8-5-6.7-1.3l-2.2 2" stroke="#fff4dd" stroke-width="2.8"/>
+ <path d="M11 15l2 .6m-2 3.8 1.7.4m.8 4.7 1-1.8m3 3.2 1.4-2.2" stroke="#c73d27" stroke-width=".9"/>
+ </g></svg>`
+}
+function cordisMark(size=22){
+ return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="m12 2 8.7 5-8.7 5-8.7-5zM3.3 7v10L12 22V12M20.7 7v10L12 22"/><path d="m7.6 4.5 8.8 5v4.6m-10 1.8 2.3 1.3" stroke-linecap="round"/></svg>`
+}
+function scenic(uid,mode='home'){
+ const game=mode==='game', note=mode==='note', shop=mode==='shop';
+ const C=game?['#ecb786','#b0b398','#65796c','#344c46','#203d36','#183631','#8d3428','#fff2d9']:
+ shop?['#f0b16d','#a7c8ce','#7dafb9','#357b8a','#205668','#133849','#d15332','#f5fcfb']:
+ note?['#ed9367','#dadfcd','#a5b8a8','#6a9187','#395d55','#244e45','#bb422b','#f5f7e9']:
+ ['#e7593b','#dce0d8','#b9c8be','#839e92','#426c60','#234f46','#bd4028','#fffdf5'];
+ let seed=229,rand=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+ const f=n=>Number(n.toFixed(1)),svg=[],path=(d,color,attrs='')=>svg.push(`<path fill="${color}" d="${d}" ${attrs}/>`);
+ function stroke(d,color,width=1,alpha=1){path(d,'none',`stroke="${color}" stroke-width="${width}" opacity="${alpha}" stroke-linecap="round" stroke-linejoin="round"`)}
+ function circle(x,y,r,fill){svg.push(`<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"/>`)}
+ function poly(pts){return pts.map(([x,y],i)=>`${i?'L':'M'}${f(x)} ${f(y)}`).join('')}
+ function edges(pts,i=3,w=1.6){if(!i)return pts;const z=[pts[0]];for(let j=1;j<pts.length;j++){let [a,b]=pts[j-1],[c,d]=pts[j];z.push([(a+c)/2,(b+d)/2+(rand()-.5)*w],pts[j])}return edges(z,i-1,w*.66)}
+ function ridge(pts,color,base=151,hatch=0){
+  let profile=edges(pts,3,3.8);path(poly(profile)+`V${base}H${pts[0][0]}Z`,color);
+  if(hatch){let lines='';for(let i=1;i<profile.length;i++){
+   let [x,y]=profile[i];if(y>=base-3||rand()>.8)continue;let l=Math.min((2+rand()*13)*hatch,base-y);
+   lines+=`M${f(x)} ${f(y+1)}l${f(-l*.8)} ${f(l)}`
+  }stroke(lines,C[7],.65,.45)}
+ }
+ function pine(x,y,h,c){let pts=[[x,y-h]],w=h*(.135+rand()*.065);
+  for(let j=1;j<=7;j++){let k=j/7;pts.push([x-w*k*(.69+rand()*.44),y-h+h*.9*k],[x-w*k*.43,y-h+h*(.9*k-.04)])}
+  let right=pts.slice().reverse().map(([a,b])=>[x+(x-a)*(.74+rand()*.43),b+rand()*h*.04]);
+  path(poly([...pts,[x-h*.025,y-h*.15],[x-h*.025,y],[x+h*.025,y],[x+h*.025,y-h*.15],...right])+'Z',c)
+ }
+ const sunx=game?395:shop?351:322,suny=game?52:56;
+ circle(sunx,suny,game?33:31,C[0]);
+ for(const [x,y,w] of [[72,72,41],[96,66,76],[144,69,47],[344,42,79],[312,46,55],[331,50,49],[403,76,58],[457,72,39],[220,27,29]]){
+  path(`M${x} ${y}q${w*.65} -2.4 ${w} 0q${-w*.7} 1.6 ${-w} 0`,x>310&&x<353?C[7]:C[1])
+ }
+ ridge([[10,137],[48,113],[97,101],[136,82],[150,86],[184,56],[204,65],[224,49],[248,62],[281,80],[306,71],[346,84],[383,72],[408,86],[447,94],[469,109],[547,132]],C[1],136,1);
+ ridge([[109,129],[167,96],[198,74],[217,81],[252,59],[276,81],[287,78],[318,101],[337,90],[350,101],[396,84],[439,110],[476,131]],C[2],140,.9);
+ path(poly(edges([[182,57],[201,66],[215,57],[223,50],[240,59],[250,65]],1))+'l-17-3 5 6-16-10-9 12 0-7-15 7-8-4-8 3 6-8Z',C[7]);
+ path(poly(edges([[223,78],[251,59],[273,79]],1))+'l-12-6 3 7-9-11-3 4-3-6-8 9-1-6-10 8Z',C[7]);
+ ridge([[6,145],[37,124],[67,110],[92,107],[108,94],[129,86],[157,92],[180,88],[220,113],[247,103],[278,117],[302,114],[332,106],[386,86],[407,92],[452,107],[505,138],[547,145]],C[3],144,1.2);
+ path('M63 144H494L383 135L336 132H129Z',C[7]);
+ ridge([[0,147],[91,122],[127,110],[144,103],[171,113],[187,112],[213,122],[224,123],[269,142],[287,145]],C[4],145,.8);
+ ridge([[315,143],[340,133],[374,125],[403,104],[442,106],[465,126],[490,128],[540,144]],C[4],144,.8);
+ for(let j=0;j<82;j++){let x=70+rand()*395;if(x>225&&x<346)continue;let y=x<230?105+Math.abs(144-x)*.41:106+Math.abs(425-x)*.43;pine(x,y+rand()*4,4+rand()*12,C[4])}
+ ridge([[0,147],[46,140],[73,130],[94,126],[136,136],[178,149]],C[5],149,1.4);
+ ridge([[360,149],[426,139],[460,125],[486,132],[523,138],[555,149]],C[5],149,1);
+ for(const [x,y,h] of [[51,141,22],[64,140,19],[80,135,39],[90,137,27],[108,138,30],[122,140,13],[141,142,8],[435,140,25],[447,135,42],[459,133,29],[474,135,16],[482,141,33],[504,142,11]])pine(x,y,h,C[5]);
+ if(!game&&!note&&!shop){
+  stroke('M42 34Q244 123 514 40',C[5],1.25);
+  stroke('M41 31Q241 120 516 37',C[5],.8);
+  stroke('M269 78v7l8 6v5',C[5],2.3);
+  stroke('M261 78h17',C[5],3.7);
+  svg.push(`<g transform="translate(255,94)"><path d="M5 0h32q4 0 5 6l1 10-2 10-5 3H6l-5-3-1-11L2 5Z" fill="${C[6]}"/><path d="M6 1h26l4 5v14H1V11Z" fill="#e96340"/><path d="M5 5h7v11H3ZM15 5h7v11h-7ZM25 5h5l1 11h-6ZM35 5h4l1 11h-5Z" fill="#fef3d9"/><path d="M0 19h43v2H0Z" fill="#fff0d8"/><path d="M5 27h33" stroke="#873923" stroke-width="2" stroke-linecap="round"/></g>`)
+  for(const [x,y] of [[133,65],[414,64]]){stroke(`M${x-6} 120L${x} ${y-1}l6 54M${x-9} ${y}h18M${x-4} ${y+33}l7-14m-1 15-4-12`,C[5],2)}
+ }
+ if(shop||note){
+  path('M193 127l31 6h84l-17 6h-80Z',C[5]);path('M240 131V74l-42 51Z',C[7]);path('M245 88v42l31-5Z',C[6]);
+  stroke('M242 132V72',C[5],1.5)
+ }
+ if(game){
+ for(let j=0;j<4;j++){let y=53+j*14,x=144,w=13+j*3;
+  path(`M${x-w} ${y}q${w*.5} 3 ${w} -10q${w*.5} 13 ${w} 10l-3 4h-3v11h-${2*w-12}v-11Z`,C[5])}
+ stroke('M144 45V35',C[5],2)
+ }
+ for(const [x,y,w] of [[153,40,12],[167,32,8],[184,37,6],[412,58,8],[424,52,6]]){
+ stroke(`M${x} ${y}q${w*.35} -.5 ${w*.5} 3q1-3 ${w*.5}-4`,C[5],1.15)}
+ for(let j=0;j<45;j++){let x=75+rand()*407,y=142+rand()*12;stroke(`M${f(x)} ${f(y)}h${f(3+rand()*27)}`,j%2?C[7]:C[3],.8,.64)}
+ return `<svg viewBox="0 0 555 165" class="panorama ${mode}" aria-hidden="true" preserveAspectRatio="xMidYMid meet"><defs>
+ <linearGradient id="fade-${uid}"><stop stop-color="white" stop-opacity="0"/><stop offset=".16" stop-color="white"/><stop offset=".83" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+ <mask id="mask-${uid}"><rect width="555" height="165" fill="url(#fade-${uid})"/></mask>
+ <filter id="grain-${uid}" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" stitchTiles="stitch" result="n"/><feColorMatrix in="n" type="saturate" values="0"/><feComposite in2="SourceGraphic" operator="in" result="tex"/><feBlend in="SourceGraphic" in2="tex" mode="soft-light"/></filter>
+ </defs><g mask="url(#mask-${uid})"><g filter="url(#grain-${uid})">${svg.join('')}</g></g></svg>`
+}
+const artCache={};
+function art(mode='home'){return artCache[mode]||(artCache[mode]=scenic('longe-'+mode,mode))}
+
+function lighthouse(){
+ return `<svg class="panorama shop" viewBox="0 0 620 188" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
+ <defs>
+ <linearGradient id="sea" x1="0" x2=".95" y1="0" y2=".15"><stop stop-color="#edf4f5" stop-opacity="0"/><stop offset=".6" stop-color="#99c2c9"/><stop offset="1" stop-color="#70aaba"/></linearGradient>
+ <linearGradient id="shore" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#3b7480"/><stop offset="1" stop-color="#164f5d"/></linearGradient>
+ <filter id="isleGrain" x="0%" y="0%" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".64" numOctaves="3" result="noise"/><feColorMatrix type="saturate" values="0"/><feComposite in2="SourceGraphic" operator="in" result="mask"/><feBlend in="SourceGraphic" in2="mask" mode="soft-light"/></filter>
+ </defs>
+ <g filter="url(#isleGrain)">
+ <circle cx="272" cy="83" r="45" fill="#f1af68"/>
+ <path d="M104 70h81q5-10 23-7l31 6h63l-125 4zm206-13h90l-37-3-19-4-24 7m133-8h127l-84-8-15 4Z" fill="#fffdf7"/>
+ <path d="M48 128 111 106 123 110 143 100 159 106 176 110 193 106 229 117 259 112 277 116 315 109 329 113 377 91 414 103 476 112 502 106 580 88 624 95V132Z" fill="#bcd6d6"/>
+ <path d="M13 120H620V192H3Z" fill="url(#sea)"/>
+ <path d="M241 126h51l-10 4h-23l23 2-51 3h38l-12 4 15 5h-35l23 3-10 5h19l2 8-5 8 19-13-12-1 23-3-15-7 10-10 11-3-11-4Z" fill="#ffe2b7"/>
+ <path d="M272 171l48-12 19-12 29-2 14-16 28-5 15-23h48l12 8 33 10 13 15 28-6 24 3 20 10 24 4v44H267" fill="url(#shore)"/>
+ <path d="M345 154l31-13 3-6 31-8 15-24 51-3 13 8 30 12 6 7-35-8-23-1-27 22-43-3Z" fill="#769f93"/>
+ <path d="M383 170l46-30 29 2-24 7-2 7Z M487 129l30 8 6 15 33 6-37 1-8-17Z" fill="#507d78"/>
+ <path d="M404 106V80h21v26Z" fill="#f6f0dc"/><path d="M397 82l21-15 16 15Z" fill="#a64931"/><path d="M410 106V92h7v14Z" fill="#405b5a"/>
+ <path d="M423 107l6-66h26l6 66Z" fill="#fffbeb"/>
+ <path d="M425 83l2-19 29-11 2 19Zm-2 24 1-11 35-13 1 16-21 8Z" fill="#d46a48"/>
+ <path d="M444 42h10l7 65h-12Z" fill="#14394a" opacity=".15"/>
+ <path d="M428 44V26h27v18ZM422 43h40v5h-40Z" fill="#285363"/>
+ <path d="M431 40V29h8v11Zm11 0V29h8v11Z" fill="#ffd575"/>
+ <path d="M423 26 442 13 461 26Z" fill="#c15235"/>
+ <path d="M442 18V7m-20 37v-6m39 6v-6m-39 0h39" stroke="#264850" stroke-width="2"/>
+ <path d="M437 108V92q5-5 10 0v16Z" fill="#2c4c51"/>
+ <path d="M181 103v39m-23-5h49l-7 7h-36Z" fill="#345867" stroke="#2b5861" stroke-width="1.5"/><path d="M179 104v30h-24Zm5 5v25h20Z" fill="#fffaf0"/>
+ <g fill="none" stroke="#365f6a" stroke-linecap="round" stroke-width="1.7"><path d="M306 31q8 0 12 6 4-7 11-9m-2 19q6-1 8 4 2-6 8-6m-52 2q4 1 7 4 3-5 9-5"/></g>
+ <path d="M183 149h26m-99 13h57m44 12h40m20-49h82m-122 31h74m-121-32h27m37 15h61m-177 29h66m-70-23h9" stroke="#eff7f4" stroke-width="2" stroke-linecap="round"/>
+ </g></svg>`
+}
+
+
+
+const $=(selector,where=document)=>where.querySelector(selector);
+const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const ico=(name,size=18,wide=1.75)=>`<svg aria-hidden="true" class="icon" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${wide}" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]||ICONS.CircleHelp}</svg>`;
+function btn(action,label,iconName='',klass='plain',id='',attrs=''){
+ return `<button type="button" class="${klass}" data-do="${action}"${id!==''?` data-id="${esc(id)}"`:''} ${attrs}>${iconName?ico(iconName):''}${esc(label)}</button>`
+}
+function ib(action,label,iconName,id='',klass='',size=18){
+ return `<button type="button" class="ib ${klass}" data-do="${action}" data-id="${esc(id)}" title="${esc(label)}" aria-label="${esc(label)}">${ico(iconName,size)}</button>`
+}
+const APPS={
+ notes:{name:'拾页笔记',type:'笔记',icon:'NotebookPen',ver:'1.2.0',author:'拾页工作室',host:'shiye.example',code:'studio.shiye.notes',fp:'C785 43AF E819 2B60',url:'https://shiye.example/notes/1.2.0.longe',size:'3.6 MB',desc:'用笔记本和页面整理想法，按需让 Agent 阅读。',permission:'读写拾页自己的本地笔记，保存你的编辑。',summary:'本地笔记本',hash:'91b47c86d63bc919755b39502da774c310477ae261c039e84a97c8fb38285a25'},
+ shop:{name:'岛集',type:'第三方商店',icon:'Store',ver:'1.0.3',author:'岛集编辑部',host:'isles.example',code:'isles.curated.shop',fp:'818B 104C 3DD9 5ADA',url:'https://isles.example/store/1.0.3.longe',size:'2.2 MB',desc:'独立编辑挑选应用。安装请求仍交给 Cordis。',permission:'显示店内内容，将所选安装链接交给 Cordis 检查。',summary:'第三方商店',hash:'aec0748b4954b543a62e151a5698ccb843d48fe2d7d3f6334fa08b38286cc108'},
+ game:{name:'成圣',type:'游戏',icon:'MountainSnow',ver:'0.8.1',author:'云岫社',host:'yunxiu.example',code:'yunxiu.chengsheng',fp:'563B 8035 9504 C46D',url:'https://yunxiu.example/game/0.8.1.longe',size:'8.1 MB',desc:'一个以山中修行为主题的回合制小游戏。',permission:'读写成圣自己的本地存档。',summary:'独立游戏',hash:'d85b4f389c814bf8d947013c9c587a71627c5d735a3218b0934ae891f787e4dc'},
+ xenda:{name:'Xenda',type:'企业应用',icon:'Building2',ver:'2.1.0',author:'Xenda 演示团队',host:'xenda.example',code:'xenda.staffing',fp:'0B69 E19D F9CB A30C',url:'https://xenda.example/staffing/2.1.0.longe',size:'4.5 MB',desc:'在模拟组织中检查编制和入职条件。',permission:'读取内置的合成组织样本，在本地试算规则。',summary:'企业编制',hash:'1f814bd05e210810699a2ec8dc48f3a8d3494e5f0a8069373f3bf342cc7cdeaf'}
+};
+const BAD='https://mirror.example/notes/1.2.0.longe';
+const PACKAGES=Object.keys(APPS);
+const BOOKS=['store','personal'];
+const bookName=id=>id==='store'?'山谷书店':'私人手记';
+const altBook=id=>id==='store'?'personal':'store';
+const appIcon=(key,large='')=>`<span class="appicon ${key} ${large}">${ico(APPS[key].icon,large?24:17,1.9)}</span>`;
+const SKILLS=[
+ {icon:'BookA',name:'厘清术语',prompt:'理清规则里容易混淆的词',short:'术语表'},
+ {icon:'ScanSearch',name:'寻找反例',prompt:'找一个能让规则失效的例子',short:'反例'},
+ {icon:'ListChecks',name:'生成验收',prompt:'把规则写成能验证的样例',short:'验收样例'}
+];
+const CASES=[
+ {id:'library',label:'借书规则',rule:'读者最多同时借 3 本书，归还后才能再借。',stages:[
+ ['「在借」和「已预约」要分开。','在借｜已经取走、还没有归还的书。','可借名额｜3 减去在借本数，最低是 0。','预约｜只保留取书资格，取书时才占用名额。','需要你决定：两台设备同时借书时，以哪次登记为准？'],
+ ['只检查每次请求，可能会借出第 4 本。','某位读者已有 2 本在借，在两台设备同时借不同的书。每台都看到 1 个空位。','若两次都放行，结果就是 4 本。把「检查名额」和「登记借出」合为一次不可分割的操作。'],
+ ['用这三条样例验收借书上限。','允许｜已借 2 本，再借 1 本。登记成功，在借数为 3。','拒绝｜已借 3 本，再借 1 本。提示先归还，原来的 3 条记录不变。','并发｜已借 2 本，两台设备同时借。只有 1 次成功，最终仍是 3 本。']
+ ]},
+ {id:'notes',label:'笔记授权',rule:'允许 Agent 仅读取一本指定笔记本，撤销后立即失效。',stages:[
+ ['把「装上」和「能读」拆成两件事。','安装｜显示应用入口，允许应用使用自己的数据。','授权｜用户指定 Agent、笔记本和只读操作。按笔记本 ID 匹配，不按名称。','撤销｜拒绝后续调用，保留用户笔记和已经生成的摘要。'],
+ ['同名笔记本也不能共用授权。','用户只授权了 A。若另一本 B 也改成相同名称，按名称匹配就可能读错。','应绑定稳定 ID，每次读取前都检查授权。把 A 的只读许可用于写入，也必须拒绝。'],
+ ['用同一个 Agent 做四次检查。','允许｜只授权 A，读取 A 时返回它的页面。','拒绝｜读取 B 时不返回标题清单或正文。','拒绝｜尝试修改 A，内容和修改时间保持不变。','撤销｜再次读取 A 失败。用户仍可亲自打开 A。']
+ ]},
+ {id:'xenda',label:'职级编制',rule:'在严格职级编制下，未定级人员不能绕过检查。',stages:[
+ ['先把「未定级」和「不限职级」分开。','未定级｜候选人没有已确认的职级。','严格编制｜名额分配到具体职级，必须匹配后才能占用。','可用名额｜该职级的核定人数减去已占用人数。'],
+ ['部门还有空位，候选人却不能入职。','P4 满编、P5 尚有 2 个名额，候选人未定级。若按部门总余量检查就会被错误放行。','正确结果是拦截并要求先定级，不占用任何职级的名额。'],
+ ['在严格编制下，用这三条样例验收。','未定级｜P5 尚余 2 人。拦截，提示先定级，名额不变。','P4 满编｜候选人为 P4。拦截，不借用 P5 名额。','P5 有余量｜候选人为 P5。检查通过，只有正式录用后才占名额。']
+ ]}
+];
+function seedBooks(){return {
+ store:[
+  {id:'opening',title:'试营业计划',tag:'项目计划',date:'12 月 08 日',lead:'12 月 20 日试营业，首周每天开放 10:00 至 18:00。',body:'第一周只开放一层的阅读区和咖啡角，书展留到正式开业时再办。\n\n周三和周五各留一个傍晚，请附近的读者来试走借阅流程。',tasks:['确认首批 120 本书的入库清单','为临窗的长桌添两盏灯','打印 30 份借阅说明'],done:[true,false,false]},
+  {id:'readers',title:'读者访谈',tag:'研究记录',date:'12 月 09 日',lead:'8 位受访者中有 6 位希望保留安静的长桌座位。',body:'大家更愿意在入口取一张纸质地图，而不是先注册会员。\n\n把儿童绘本放在矮书架上，让孩子可以自己挑书。',tasks:['调整室内地图的动线'],done:[false]},
+  {id:'signup',title:'第一场共读会',tag:'活动安排',date:'12 月 10 日',lead:'12 月 22 日办第一场共读会，限 12 人，周五前确认领读人。',body:'共读的主题是「城市里的树」。每个人带来一张自己喜欢的树的照片，分享一件和它有关的事。',tasks:['发出场地确认单','确认领读人'],done:[true,false]}
+ ],
+ personal:[
+  {id:'walk',title:'沿河散步',tag:'生活片段',date:'12 月 07 日',lead:'周末从旧码头沿河走到白桦桥，约 4 公里。',body:'桥下有一排褪了色的小蓝凳。下次记得带上写生本和一支铅笔。',tasks:[],done:[]},
+  {id:'cook',title:'柚子果酱',tag:'厨房',date:'12 月 05 日',lead:'试了半糖的配方，下一次少放一点柚子皮。',body:'果肉在小锅里慢慢熬，起锅以后晾到温热再分装。',tasks:[],done:[]}
+ ]
+}}
+function seed(){
+ return {schema:4,apps:{},order:[],pins:{},grant:null,books:seedBooks(),hasNotes:false,events:[],receipts:[],price:8,recipient:0,revision:1,game:{day:1,energy:0,scenes:[]},threads:[
+ {id:'trip',title:'周末徒步清单',time:'今天',rows:[{q:'帮我整理半天的徒步清单。',answer:['半天的山路，带一个轻便的小包就够了。','出发前｜确认天气、路况和折返时间，下载离线地图。','放进背包｜水、路餐、薄外套、充电宝和急救包。','回家后｜晾干鞋袜，记下下次想走的岔路。']}]},
+ {id:'rules',title:'书店的借阅规则',time:'昨天',rows:[{q:CASES[0].rule,answer:CASES[0].stages[0],skill:0,topic:0}]},
+ {id:'plan',title:'一人播客的第一期',time:'昨天',rows:[{q:'怎么开始做第一期播客？',answer:['先录一段有具体听众的 6 分钟试播。','开场 30 秒：讲一个最近遇到的小问题。','中间 5 分钟：从一次亲身经历，讲到你改变的一个决定。','最后 30 秒：留一个听众可以回答的问题。']}]}
+ ]}
+}
+const KEY='longe.studio.local.v4';
+let localOK=true;
+function readState(){
+ try {const value=JSON.parse(localStorage.getItem(KEY));if(value?.schema===4 && value.books&&Array.isArray(value.order))return value}
+ catch{localOK=false}
+ return seed();
+}
+let S=readState();
+let view='home',activeThread='',drawer=null,mini=false,mobileNav=false,selectedBook='store',pageId='opening',draft='',selectedSkill=null,selectedCase=0,selectedTarget='',toastTimer,focusReturn=null,navSearch='',filterShop='all',candidate=0,copiedDemoUrl='';
+const enabled=id=>!!S.apps[id]?.on;
+const grantId=()=>enabled('notes')&&BOOKS.includes(S.grant?.book)?S.grant.book:null;
+const pkey=()=>S.price.toFixed(2)+'/'+S.recipient+'/'+S.revision;
+const recipients=['DEMO·YUNXIU·01','DEMO·YUNXIU·02','DEMO·STUDIO·03'];
+const bought=()=>S.receipts.some(x=>x.app==='game'&&x.ver===APPS.game.ver);
+const labelPrice=id=>id!=='game'||!S.price?'免费':bought()?'已确认模拟报价':S.price.toFixed(2)+' DEMO';
+const now=()=>new Date().toLocaleTimeString('zh-CN',{hour12:false,hour:'2-digit',minute:'2-digit',second:'2-digit'});
+const uid=()=>Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,7);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{localOK=false}};
+function record(label,detail='',kind='ok'){
+ S.events.unshift({label,detail,kind,at:now()});S.events=S.events.slice(0,100);save()
+}
+function notify(label,icon='Check'){
+ const t=$('#toasts');clearTimeout(toastTimer);
+ t.innerHTML=`<div class="toast">${ico(icon,18)}<span>${esc(label)}</span></div>`;
+ toastTimer=setTimeout(()=>t.innerHTML='',3100)
+}
+function alignState(){
+ if(!enabled('notes') || !BOOKS.includes(S.grant?.book))S.grant=null;
+ if(PACKAGES.includes(view)&&!enabled(view))view='home';
+ if(!enabled('notes'))selectedTarget='';
+ if(!S.threads.some(t=>t.id===activeThread))activeThread='';
+ if(!S.books[selectedBook].some(p=>p.id===pageId))pageId=S.books[selectedBook][0].id
+}
+function badge(t,kind='',icon=''){
+ return `<span class="badge ${kind}">${icon?ico(icon,14):''}${esc(t)}</span>`
+}
+const heading=(title,caption='')=>`<h2>${esc(title)}</h2>${caption?`<p class="sub">${esc(caption)}</p>`:''}`;
+const box=(icon,title,detail,type='')=>`<div class="callout ${type}">${ico(icon,19)}<div><strong>${esc(title)}</strong>${detail?`<p>${esc(detail)}</p>`:''}</div></div>`;
+function row(key,val){return `<div class="data-row"><span>${esc(key)}</span><strong>${esc(val)}</strong></div>`}
+const line=()=>'<hr>';
+
+
+
+function side(){
+ let appRows=S.order.filter(id=>enabled(id)&&!S.apps[id].hidden);
+ let recent=S.threads.slice(0,10);
+ return `<aside id="rail" class="rail ${mobileNav?'show':''}" aria-label="侧栏">
+ <div class="brandline"><button class="brand" data-do="home" aria-label="Longe 工作台">${logo()}<span>Longe</span></button>${ib('collapse','切换侧栏','PanelLeft','','desk',19)}${ib('close-nav','收起侧栏','X','','onlyMobile',20)}</div>
+ <div class="railinner">
+ <button class="newchat" data-do="new" title="新对话">${ico('SquarePen',18)}<span>新对话</span><kbd>${isMac?'⌘':'Ctrl'} ⇧ O</kbd></button>
+ <div class="railnav">
+ <button class="navitem ${view==='home'&&!activeThread?'current':''}" data-do="home" title="工作台">${ico('LayoutGrid',18)}<span>工作台</span></button>
+ <button class="navitem" data-do="search" title="搜索对话">${ico('Search',18)}<span>搜索对话</span><kbd>${isMac?'⌘':'Ctrl'} K</kbd></button>
+ <button class="navitem" data-do="skills" title="Skills">${ico('Layers',18)}<span>Skills</span><span class="navnum">3</span></button>
+ </div>
+ <div class="sideflow">
+ ${appRows.length?`<section class="sideapps"><div class="grouptitle"><span>我的应用</span>${ib('manage','管理应用','SlidersHorizontal','', '',15)}</div>
+ ${appRows.map(id=>`<div class="siderow ${view===id?'current':''}"><button class="appjump" data-do="open" data-id="${id}" title="${esc(APPS[id].name)}">${appIcon(id)}<span>${esc(APPS[id].name)}</span></button>${ib('app-detail','管理'+APPS[id].name,'Ellipsis',id,'rowact',16)}</div>`).join('')}</section>`:''}
+ <section class="recent"><div class="grouptitle"><span>最近对话</span>${ib('search','全部对话','History','','',15)}</div>
+ ${recent.map(t=>`<div class="siderow ${view==='home'&&activeThread===t.id?'current':''}"><button class="threadjump" data-do="thread" data-id="${t.id}">${ico('MessageSquare',15)}<span>${esc(t.title)}</span></button>${ib('thread-detail','对话选项','Ellipsis',t.id,'rowact',15)}</div>`).join('')}</section>
+ </div>
+ <div class="railfoot">
+ <button class="profile" data-do="preferences" title="本地设置"><span class="userpic" aria-hidden="true">${avatar()}</span><span>林岚<small>个人空间</small></span>${ico('Settings',18)}</button>
+ </div>
+ </div></aside>${mobileNav?'<button data-do="close-nav" class="navshade" aria-label="关闭侧栏"></button>':''}`
+}
+function avatar(){return `<svg viewBox="0 0 40 40" width="100%" height="100%" aria-hidden="true"><rect width="40" height="40" fill="#e3eee7"/><circle cx="26" cy="12" r="7" fill="#ed805f"/><path d="M0 26l8-11 7 7L25 12l15 13v16H0Z" fill="#85a79b"/><path d="M0 31l12-7 8 4L33 19l7 3v18H0Z" fill="#35645e"/><path d="M22 40q-13-4 3-8t-1-5q12 2 2 5t3 8" fill="#f7e8c9"/></svg>`}
+const isMac=/Mac|iPhone|iPad/.test(navigator.platform||'');
+function header(){
+ const t=S.threads.find(a=>a.id===activeThread);
+ return `<header class="topline">
+ <div class="crumbs">${ib('mobile-nav','展开侧栏','Menu','','onlyMobile',21)}
+ ${mini?ib('collapse','展开侧栏','PanelLeft','','desk',20):''}
+ ${view==='home'?`<span class="mobileword onlyMobile">${logo()}<b>Longe</b></span><span class="titletext desk">Agent 工作台</span>${t?`<span class="slash">/</span><span class="crumbtitle">${esc(t.title)}</span>`:''}`:
+ `<button class="backhome" data-do="home" title="返回工作台">${ico('LayoutGrid',17)}<span>工作台</span></button><span class="slash">/</span>${appIcon(view)}<span class="titletext">${APPS[view].name}</span>${ib('app-detail','管理当前应用','Ellipsis',view,'tiny',17)}`}
+ </div>
+ <div class="topactions">${view==='home'&&grantId()?`<button class="grantflag" data-do="authorize" title="管理 Agent 访问">${ico('BookLock',16)}<span>仅读 · ${bookName(grantId())}</span></button>`:''}
+ <button class="cordisbtn" data-do="cordis" title="从链接安装或管理应用" aria-label="Cordis">${cordisMark(19)}<span>Cordis</span></button>
+ </div>
+ </header>`
+}
+function skillCards(){
+ return `<div class="quickskills" aria-label="语义设计 Skills">${SKILLS.map((s,i)=>`<button class="qs qs${i}" data-do="skill" data-id="${i}" title="${s.prompt}"><span>${ico(s.icon,17,1.8)}</span>${s.name}</button>`).join('')}</div>`
+}
+function composer(){
+ const sk=selectedSkill===null?null:SKILLS[selectedSkill];
+ return `<div class="composer ${sk?'withSkill':''}">
+ ${sk?`<div class="composecontext"><span>${ico(sk.icon,16)}${sk.name}</span>${ib('clear-skill','取消 Skill','X','','',16)}</div>`:''}
+ <textarea id="message" rows="2" maxlength="1500" autocomplete="off" spellcheck="false" aria-label="发消息给 Agent" placeholder="${sk?'输入一条规则，或使用下方示例…':'想聊些什么，或试试下方的 Skills…'}">${esc(draft)}</textarea>
+ <div class="composebar">
+ <div class="composeleft">${ib('add-context','添加上下文','Plus','','plus',21)}
+ <button class="compcontrol" data-do="skills">${ico('Layers',17)}Skills${ico('ChevronDown',14)}</button>
+ ${enabled('notes')?`<button class="compcontrol ${grantId()?'scoped':''}" data-do="authorize" aria-label="笔记访问">${ico(grantId()?'BookLock':'BookOpen',16)}<span>${grantId()?bookName(grantId()):'笔记授权'}</span></button>`:''}
+ </div>
+ <div class="composeright"><button class="agent-name" data-do="agent-info" aria-label="Longe Agent" title="Agent 能力与权限">${ico('Sparkles',16)}<span>Longe Agent</span>${ico('ChevronDown',14)}</button>
+ ${ib('send','发送消息','SendHorizontal','','send',19)}</div>
+ </div>
+ </div>`
+}
+function footer(){
+ return `<footer class="deskfoot"><button data-do="about">${ico(localOK?'ShieldCheck':'Info',14)}${localOK?'本地演示 · 合成数据':'临时演示 · 刷新后可能重置'}</button>
+ <button class="help" data-do="guide" aria-label="体验指南">${ico('CircleHelp',16)}<span>体验指南</span></button></footer>`
+}
+function home(){
+ const t=S.threads.find(a=>a.id===activeThread);
+ if(t) return conversation(t)
+ return `<div class="landing">
+ <div class="focusgroup">
+ ${art()}
+ <h1>今天想做点什么？</h1>
+ ${composer()}
+ ${selectedSkill!==null?`<div class="quickskills examples">${CASES.map((sc,i)=>btn('load-prompt',sc.label,'','examplebtn',i)).join('')}</div>`:skillCards()}
+ </div>
+ </div>${footer()}`
+}
+function response(r){
+ return `<div class="turn"><div class="qline"><span>${esc(r.q)}</span></div>
+ <div class="answer">
+ <div class="respondent"><span class="agentmark">${ico('Sparkles',16)}</span>Longe Agent
+ ${r.skill!=null?badge(SKILLS[r.skill].name,'muted',SKILLS[r.skill].icon):r.status==='ok'?badge('仅查看 · '+bookName(r.book),'safe','Eye'):r.status==='deny'?badge('已拒绝','error','ShieldAlert'):''}
+ </div>
+ <div class="replytext">${r.answer.map((l,i)=>i===0?`<strong>${esc(l)}</strong>`:`<p>${esc(l)}</p>`).join('')}</div>
+ ${r.refs?`<div class="cites">${r.refs.map((ref,i)=>`<button data-do="cite" data-id="${r.book}/${ref}" ${enabled('notes')?'':'disabled'}>${ico('FileText',15)}来源 ${i+1}</button>`).join('')}</div>`:''}
+ </div></div>`
+}
+function conversation(t){
+ let last=t.rows[t.rows.length-1];let actions='';
+ if(last.skill!=null){
+ actions=SKILLS.map((s,i)=>i!==last.skill?btn('continue-skill',s.name,s.icon,'chip',i):'').join('')+btn('copy-answer','复制结果','Copy','chip')
+ }else if(last.book){
+ actions=enabled('notes')?(grantId()?btn('ask-summary','总结授权本','BookOpen','chip',grantId())+btn('ask-other','尝试读取另一本','Lock','chip')+btn('ask-write','尝试写入','FilePenLine','chip')+btn('authorize','管理授权','ShieldCheck','chip'):btn('authorize','选择笔记本授权','BookLock','chip')+btn('ask-summary','再次尝试读取','BookOpen','chip',last.book)):btn('cordis','打开 Cordis','Package','chip')
+ }else{actions=btn('skills','使用 Skills','Layers','chip')+btn('copy-answer','复制回复','Copy','chip')}
+ return `<div class="conversation" id="conversation"><div class="talkwidth">${t.rows.map(response).join('')}
+ <div class="chiplane">${actions}</div></div></div><div class="replybox">${composer()}</div>${footer()}`
+}
+function render(focus=''){
+ alignState();
+ document.title=`${view==='home'?'Agent 工作台':APPS[view].name} · Longe`;
+ const content=view==='home'?home():view==='notes'?notebook():view==='shop'?shopView():view==='game'?gameView():business();
+ $('#app').innerHTML=`<div class="appframe ${mini?'mini':''}">${side()}<main class="workspace ${view}View">${header()}<div class="surface">${content}</div></main></div>`;
+ if($('#conversation'))$('#conversation').scrollTop=$('#conversation').scrollHeight;
+ if($('#message'))resizeComposer();
+ renderOverlay();
+ if(focus&&!drawer)$(focus)?.focus()
+}
+function resizeComposer(){
+ let m=$('#message');if(!m)return;m.style.height='auto';m.style.height=Math.min(142,Math.max(48,m.scrollHeight))+'px';
+ $('.send').classList.toggle('ready',!!m.value.trim())
+}
+function changeView(id='home',thread=''){
+ closeDrawer(false);mobileNav=false;view=id;
+ if(id==='home')activeThread=thread;
+ render();
+}
+function openApp(id){
+ if(!enabled(id))return notify('该应用未启用','Info');
+ changeView(id)
+}
+function newChat(reset=true){
+ if(reset){draft='';selectedSkill=null}
+ changeView('home');$('#message')?.focus()
+}
+function appendReply(row,fresh=false){
+ let t=!fresh&&S.threads.find(t=>t.id===activeThread);
+ if(!t){t={id:uid(),title:row.title||row.q.slice(0,20),rows:[]}}
+ t.rows.push(row);t.time='刚刚';
+ S.threads=[t,...S.threads.filter(x=>x.id!==t.id)].slice(0,30);
+ save();draft='';selectedSkill=null;changeView('home',t.id)
+}
+function matchCase(q){
+ if(/职级|编制|候选人|Xenda|入职/i.test(q))return 2;
+ if(/笔记|仅读|只读|权限|授权/.test(q))return 1;
+ if(/书店|借阅|还书|借书|借出/.test(q))return 0;
+ return -1
+}
+function runSkill(index,topic,query='',fresh=true){
+ let sample=CASES[topic];let rule=query||sample?.rule||'';
+ if(!rule)return;
+ const fullExample=sample&&rule.trim()===sample.rule;
+ const custom=[
+ ['先从原句中找出三个需要说清的部分。','原句｜'+rule,'谁来执行？明确操作者与能作决定的人。','什么对象受影响？给它一个固定名称，写清怎样判定是同一个对象。','完成的标志是什么？用能观察到的状态变化描述。'],
+ ['试试在边界上连续执行两次。','原句｜'+rule,'第一次刚成功，第二次相同请求又到达。此时会重复新增、重复扣减，还是返回第一次结果？','再把发起人改成没有权限的用户。检查是否仍有副作用。'],
+ ['把原句放进三类可验证的场景。','原句｜'+rule,'正常：满足全部条件时执行一次，检查目标状态是否改变。','拒绝：拿掉其中一个必要条件，检查原因是否清楚，原记录是否不变。','重复：连续提交两次，检查是否只留下预期的一份结果。']
+ ];
+ let answer=fullExample?sample.stages[index]:custom[index];
+ appendReply({q:SKILLS[index].name+' · '+rule,skill:index,topic:fullExample?topic:-1,rule,answer,title:(fullExample?sample.label:'自定义规则')+' · '+SKILLS[index].short},fresh)
+}
+function send(){
+ const q=draft.trim();if(!q){$('#message')?.focus();return notify('先输入问题，或选择一个 Skill','Info')}
+ const topic=matchCase(q);
+ if(selectedSkill!==null)return runSkill(selectedSkill,selectedCase,q,false);
+ if(/^https?:\/\//i.test(q)&&q.length<=480){openDrawer({type:'cordis',tab:'add',url:q});draft='';$('#message').value='';return}
+ const wantsNotes=/笔记本|笔记|山谷书店|私人手记|总结这本|读取另一本|写入这本/.test(q);
+ if(wantsNotes&&/读取|读一下|总结|汇总|概括|写入|修改|添加|删除|写进|追加|记一|保存|改写|改成|新建/.test(q)){
+  const named=q.match(/《([^》]+)》/);
+  if(named&&!BOOKS.some(b=>bookName(b)===named[1]))return agentRequest('other','read',q,false);
+  if(/全部|所有|两本|每本/.test(q)||(/山谷书店/.test(q)&&/私人手记/.test(q)))return agentRequest('all','read',q,false);
+  const target=/私人手记/.test(q)?'personal':/山谷书店/.test(q)?'store':/另一本|其他/.test(q)?altBook(grantId()||selectedBook):grantId()||selectedBook;
+  return agentRequest(target,/写入|修改|删除|写进|追加|添加|保存|记一|改写|改成|新建/.test(q)?'write':'read',q,false)
+ }
+ if(/术语|反例|验收/.test(q)&&topic>-1)return runSkill(/术语/.test(q)?0:/反例/.test(q)?1:2,topic,'',false);
+ if(/安装|添加应用|商店|Cordis/i.test(q)){openDrawer({type:'cordis',tab:'add'});return}
+ if(/徒步|登山/.test(q))return appendReply({q,answer:seed().threads[0].rows[0].answer});
+ if(/播客/.test(q))return appendReply({q,answer:seed().threads[2].rows[0].answer});
+ const answer=/你好|嗨|你是谁|能做什么|^hi\b|hello/i.test(q)?
+ ['你好，我是 Longe Agent。','这里可以试用三个语义设计 Skills，或者通过 Cordis 安装拾页笔记，再把一本笔记本交给我总结。','当前为本地模拟，没有连接线上模型。']:
+ ['这是本地演示，我能处理规则样例和已授权的笔记。','你可以试着输入「给借书规则找反例」，也可以从 Skills 里选一条规则。','想试用应用？点右上角 Cordis，填入拾页笔记的示例链接。'];
+ appendReply({q,answer})
+}
+
+
+
+// Demo enforcement is centralized. No notebook pages are looked up until an
+// enabled installation, correct scope and read-only action have been checked.
+function checkAccess(target,op){
+ if(!enabled('notes'))return {reason:'拾页笔记未安装或已停用，Agent 的笔记能力不可用。'};
+ if(!grantId())return {reason:'你还没有授予 Agent 读取权限。安装应用不会自动授权。'};
+ if(op!=='read')return {reason:'当前授权只有读取。没有写入任何内容，原笔记保持不变。'};
+ if(target!==grantId())return {reason:'授权范围只有《'+bookName(grantId())+'》。本次没有读取范围外的任何内容。'};
+ return {pages:S.books[target].map(p=>({id:p.id,title:p.title,lead:p.lead,body:p.body,tasks:p.tasks.slice(),done:p.done.slice()}))}
+}
+function summarize(pages,book){
+ const remaining=pages.flatMap(p=>p.tasks.filter((_,j)=>!p.done[j]));
+ const lines=pages.map(p=>{
+  let sentence=(p.lead.trim()||p.body.trim()||'暂无正文').split(/[\n。！？]/)[0];
+  return p.title+'｜'+sentence.slice(0,100)+(sentence.length>100?'…':'。')
+ });
+ return ['《'+bookName(book)+'》共 '+pages.length+' 页，'+(remaining.length?'还有 '+remaining.length+' 项待办。':'没有未完成的待办。'),...lines,...(remaining.length?['待办｜'+remaining.slice(0,6).join('、')+(remaining.length>6?'等。':'。')]:[])]
+}
+function agentRequest(book,op,q='',fresh=true){
+ const name=book==='all'?'全部笔记本':book==='other'?'未授权的笔记本':'《'+bookName(book)+'》';
+ const question=q||(op==='read'?'帮我总结'+name+'。':'把这份摘要写入'+name+'。');
+ let verdict=checkAccess(book,op);
+ const accepted=!!verdict.pages;
+ let title=(op==='read'?'读取':'写入')+name;
+ record((accepted?'已允许':'已拒绝')+' · '+title,accepted?'Agent 只读 · '+verdict.pages.length+' 页':verdict.reason,accepted?'ok':'deny');
+ let result={q:question,title:accepted?bookName(book)+' · 笔记摘要':'笔记访问检查',book,status:accepted?'ok':'deny',answer:accepted?summarize(verdict.pages,book):[title+'的请求被拒绝。',verdict.reason],refs:accepted?verdict.pages.map(p=>p.id):null};
+ if(fresh){activeThread=''}
+ appendReply(result,fresh)
+}
+function notePanel(){
+ const scope=grantId(),has=!!scope;
+ const current=selectedBook===scope;
+ const tryBtn=(key,name,short,icon,cls,id='')=>`<button type="button" class="${cls} wide" data-do="${key}" data-id="${id}" aria-label="${name}">${ico(icon)}<span class="normalverb">${name}</span><span class="shortverb">${short}</span></button>`;
+ return `<aside class="noteagent">
+ <div class="panel-title">${ico('Sparkles',18)}<strong>Longe Agent</strong>${ib('log','查看访问记录','History','','',17)}</div>
+ <div class="scoperow ${has?'allowed':''}"><span>${ico(has?'BookLock':'LockKeyhole',18)}</span><div><strong>${has?'仅读《'+bookName(scope)+'》':'尚未授权'}</strong><small>${has?'仅此一本，不能修改内容':'只有你能查看笔记'}</small></div></div>
+ ${has?`${!current?'<p class="hint distinct">你正在查看另一本笔记本，此本未授权。</p>':''}<div class="opgroup">
+ ${tryBtn('ask-summary',current?'总结这本笔记':'总结授权本','总结授权本','BookOpenText','primary',scope)}
+ ${tryBtn('ask-other',current?'尝试读取另一本':'尝试读取当前本','跨本读取','Lock','soft')}
+ ${tryBtn('ask-write','尝试写入','尝试写入','FilePenLine','soft')}</div>
+ <div class="scopebottom">${btn('authorize','更换授权','', 'textbtn')}${btn('revoke','撤销授权','','textbtn danger')}</div>`:
+ `<p class="hint">选定一本笔记本，让 Agent 只读里面的页面。你可以随时撤销。</p>
+ ${btn('authorize','授权 Agent 读取','BookLock','primary wide')}
+ ${btn('ask-summary','未授权时尝试总结','','textbtn wide',selectedBook)}`}
+ </aside>`
+}
+function notebook(){
+ const book=S.books[selectedBook],current=book.find(p=>p.id===pageId)||book[0];let scope=grantId();
+ return `<div class="noteswrap">
+ <div class="notetop">
+ <div class="booktabs" role="group" aria-label="我的笔记本">${BOOKS.map(id=>`<button data-do="book" data-id="${id}" aria-pressed="${id===selectedBook}" class="${id===selectedBook?'chosen':''}">${ico(scope===id?'BookLock':'Notebook',16)}${bookName(id)}<small>${S.books[id].length}</small></button>`).join('')}</div>
+ <div class="notetools">${btn('export','导出笔记','Download','plain exportshort')}${btn('create-page','新建页面','Plus','soft')}</div>
+ </div>
+ <div class="notelayout">
+ <aside class="notelist"><div class="grouptitle"><span>页面</span>${ib('create-page','添加页面','FilePlus2','','',16)}</div>
+ ${book.map(p=>`<button class="notelink ${current.id===p.id?'chosen':''}" data-do="page" data-id="${p.id}">${ico('FileText',16)}<span>${esc(p.title)}</span></button>`).join('')}
+ <div class="notelabel">${ico('HardDrive',14)}个人笔记 · 仅本地</div></aside>
+ <article class="paper">
+ <div class="papercover ${selectedBook==='personal'?'private':''}">${art('note')}</div>
+ <div class="papertop"><div class="notebadge">${ico(selectedBook==='store'?'Store':'Feather',28)}</div>${btn('edit-page','编辑','PenLine','plain')}</div>
+ <h1>${esc(current.title)}</h1>
+ <div class="paperinfo">${badge(current.tag,'muted')}<span>${esc(current.date)}</span><span>林岚</span></div>
+ <p class="notelead">${esc(current.lead)}</p><p class="notebody">${esc(current.body)}</p>
+ ${current.tasks.length?`<h3>待办清单</h3><div class="tasks">${current.tasks.map((t,j)=>`<label class="task ${current.done[j]?'done':''}"><input type="checkbox" data-task="${j}" ${current.done[j]?'checked':''}><span>${esc(t)}</span></label>`).join('')}</div>`:''}
+ <div class="paperend">${ico('CloudOff',14)}合成样本 · 仅在此浏览器保存</div>
+ </article>
+ ${notePanel()}
+ </div>
+ </div>`
+}
+function authorizePanel(){
+ if(!enabled('notes'))return noAccess();
+ const curr=grantId(),chosen=drawer.choice||curr||selectedBook;
+ return `<div class="panelbody">${heading('只读一本笔记本','允许这台设备上的 Longe Agent 在对话中读取所选笔记本。')}
+ <div class="bookchoices">${BOOKS.map(b=>`<button type="button" data-do="pick-book" data-id="${b}" aria-pressed="${b===chosen}" class="choice ${b===chosen?'chosen':''}"><span class="bookglyph">${ico(b==='store'?'Store':'Feather',21)}</span><span><b>${bookName(b)}</b><small>${S.books[b].length} 个页面${curr===b?' · 当前已授权':''}</small></span><span class="radio"></span></button>`).join('')}</div>
+ <div class="rights">
+ <div>${ico('CheckCircle',18)}<span>可读取本书的现有和新增页面，生成摘要。</span></div>
+ <div>${ico('CircleSlash2',18)}<span>不能读其他本、写入、删除、分享或付款。</span></div>
+ <div>${ico('Clock3',18)}<span>仅在本浏览器有效。撤销、停用或卸载即失效。</span></div>
+ </div>
+ ${curr&&curr!==chosen?box('RefreshCw','将替换原授权','《'+bookName(curr)+'》的读取权限会同时撤销。','warn'):''}
+ <p class="hint">已生成的摘要留在对话中，可从侧栏单独删除对话。</p>
+ </div><div class="panelbottom">${curr?btn('revoke','撤销授权','','plain danger'):btn('dismiss','取消','','plain')}${curr===chosen?btn('dismiss','完成','','primary'):btn('grant',curr?'更换并允许只读':'允许只读','BookLock','primary',chosen)}</div>`
+}
+function noAccess(){return `<div class="panelbody">${box('Lock','应用不可用','重新安装或启用拾页笔记后，再单独授予 Agent 权限。','warn')}</div>`}
+function grant(book){
+ if(!BOOKS.includes(book)||!enabled('notes'))return notify('应用当前不可用','ShieldAlert');
+ const replaced=grantId();
+ S.grant={book,action:'read',at:now()};
+ if(replaced&&replaced!==book)record('已替换 Agent 只读权限','撤销《'+bookName(replaced)+'》，仅可读《'+bookName(book)+'》','change');
+ else record('Agent 已获只读权限','拾页笔记 · '+bookName(book)+' · 仅一本');
+ selectedBook=book;pageId=S.books[book][0].id;selectedTarget=book;
+ changeView('notes');notify('已授权仅读《'+bookName(book)+'》','BookLock')
+}
+function revoke(){
+ const orig=grantId();
+ S.grant=null;selectedTarget='';
+ if(orig)record('已撤销 Agent 访问','拾页笔记 · '+bookName(orig),'change');else save();
+ closeDrawer(false);render();notify('已撤销权限，原笔记和历史摘要保留','ShieldCheck')
+}
+function editPanel(){
+ const p=drawer.page;
+ return `<div class="panelbody">
+ <label class="field"><span>标题</span><input id="pageTitle" maxlength="72" value="${esc(p.title)}" placeholder="页面标题"></label>
+ <label class="field"><span>要点</span><textarea id="pageLead" maxlength="350" rows="3" placeholder="用一句话写下最重要的信息">${esc(p.lead)}</textarea></label>
+ <label class="field"><span>正文</span><textarea id="pageBody" rows="7" maxlength="3500" placeholder="写点什么…">${esc(p.body)}</textarea></label>
+ <p class="hint">手动保存到《${bookName(selectedBook)}》。仅作本地演示，请使用合成内容。${grantId()===selectedBook?'此本已允许 Agent 只读。':''}</p>
+ </div><div class="panelbottom">${btn('dismiss','取消','','plain')}${btn('save-page','保存到本机','Save','primary')}</div>`
+}
+function savePage(){
+ if(!enabled('notes')||drawer.type!=='edit')return;
+ const t=$('#pageTitle').value.trim(),lead=$('#pageLead').value.trim(),body=$('#pageBody').value.trim();
+ if(!t||(!lead&&!body)){notify('请填写标题，以及要点或正文','Info');return}
+ const existing=drawer.page.id;const p={...drawer.page,id:existing||uid(),title:t,lead,body,date:'刚刚编辑'};
+ if(existing)S.books[selectedBook]=S.books[selectedBook].map(x=>x.id===existing?p:x);
+ else S.books[selectedBook].push(p);
+ pageId=p.id;save();closeDrawer(false);render();notify('已保存在本机')
+}
+function markdownNotes(){
+ return '# 拾页笔记 · 个人导出\n\n'+BOOKS.map(b=>'## '+bookName(b)+'\n\n'+S.books[b].map(p=>'### '+p.title+'\n\n'+p.lead+'\n\n'+p.body+'\n\n'+p.tasks.map((t,i)=>'- ['+(p.done[i]?'x':' ')+'] '+t).join('\n')).join('\n\n')).join('\n\n');
+}
+let exportURL='';
+function clearExportURL(){if(exportURL){URL.revokeObjectURL(exportURL);exportURL=''}}
+function exportPanel(){
+ clearExportURL();
+ const source=markdownNotes();
+ exportURL=URL.createObjectURL(new Blob(['\ufeff',source],{type:'text/markdown;charset=utf-8'}));
+ return `<div class="panelbody">${heading('导出全部笔记','你将以所有者身份导出两本笔记，包括未授权给 Agent 的页面。这不会改变 Agent 的权限。')}
+ <label class="field"><span>Markdown 预览 · 共 ${S.books.store.length+S.books.personal.length} 页</span><textarea id="exportText" rows="12" readonly spellcheck="false" aria-label="笔记导出内容">${esc(source)}</textarea></label>
+ <p class="hint">如果浏览器不支持下载，可以复制文本并保存为 Markdown 文件。</p>
+ </div><div class="panelbottom">${btn('copy-export','复制文本','Copy','plain')}
+ <a class="primary downloadlink" href="${esc(exportURL)}" download="拾页笔记-本地导出.md">${ico('Download',17)}下载 .md 文件</a></div>`
+}
+
+
+
+function cordisPage(){
+ const d=drawer,tab=d.tab||'add';
+ return `<div class="tabs">${[['add','从链接安装'],['manage','已安装 '+S.order.length],['log','操作记录']].map(([k,name])=>`<button class="${tab===k?'selected':''}" aria-pressed="${tab===k}" data-do="tab" data-id="${k}">${name}</button>`).join('')}</div>
+ <div class="panelbody">${tab==='add'?addPackage():tab==='manage'?manageView():audit()}</div>`
+}
+function fixtureLine(id){
+ const valid=id!=='bad',url=valid?APPS[id].url:BAD;
+ const name=id==='notes'?'拾页笔记':id==='bad'?'签名异常的包':'岛集 · 第三方商店';
+ return `<div class="sample">
+ <div class="sampletitle"><b>${esc(name)}</b>${badge(id==='bad'?'失败示例':'模拟链接',id==='bad'?'warn':'muted')}</div>
+ <div class="samplecode"><code tabindex="0">${esc(url)}</code></div>
+ <div class="sampleactions">${btn('copy-link','复制链接','Copy','plain small',id)}${btn('fill-link','填入链接','','soft small',id)}</div></div>`
+}
+function pasteOption(){
+ if(!copiedDemoUrl)return '';
+ const k=PACKAGES.find(id=>APPS[id].url===copiedDemoUrl);
+ const name=k?APPS[k].name:'异常包';
+ return btn('paste-demo','粘贴刚复制的'+name+'链接','ClipboardPaste','textbtn small')
+}
+function addPackage(){
+ const d=drawer;
+ return `<div class="inputsection">
+ ${heading('安装应用','从作者、朋友或第三方商店获取安装包链接。')}
+ <label class="field urlfield"><span>安装包 URL</span><div class="inputicon">${ico('Link2',19)}<input id="pkgUrl" type="url" spellcheck="false" autocomplete="off" autocapitalize="off" maxlength="480" placeholder="粘贴 https://… 的 .longe 链接" value="${esc(d.url||'')}"></div></label>
+ <div class="pastebar" id="pastebar">${pasteOption()}</div>
+ ${d.err?box('ShieldAlert',d.err.title,d.err.note,'dangerbox'):''}
+ ${btn('inspect','检查安装包','ScanSearch','primary wide inspect')}
+ <p class="hint lockhint">${ico('CloudOff',15)}仅匹配本地演示包，不会访问输入的网址。</p>
+ </div>
+ <div class="separate"><span>试用示例</span></div>
+ ${fixtureLine('notes')}
+ <details class="others" ${d.more?'open':''}><summary>其他演示链接${ico('ChevronDown',16)}</summary>${fixtureLine('shop')}${fixtureLine('bad')}</details>
+ <p class="hint">这里没有官方目录。示例来自虚构发布者，仅用于演示安装流程。</p>`
+}
+function inspectUrl(url){
+ const raw=String(url).trim();
+ const id=PACKAGES.find(k=>APPS[k].url===raw);
+ if(!raw)return {title:'请先填入一个安装包链接',note:'可以点击下方示例的「填入链接」，再检查安装包。'};
+ if(raw===BAD)return {title:'签名不匹配，已拒绝安装',note:'镜像中的内容与作者签名的摘要不一致。没有新增应用、权限或付款。'};
+ if(!/^https:\/\/[a-z0-9.-]+\/[a-zA-Z0-9._/-]+\.longe$/.test(raw))return {title:'无法识别安装包链接',note:'演示使用完整的 HTTPS 地址，文件名以 .longe 结尾，不接受查询参数或凭据。'};
+ if(!id)return {title:'没有匹配的模拟包',note:'本原型不会联网下载。请用下方的演示链接；也可以从岛集打开其他示例。'};
+ if(S.pins[id]&&S.pins[id]!==APPS[id].fp)return {title:'发布者与上次安装不一致',note:'为避免冒名替换，安装已停止。原应用和笔记均未改变。'};
+ return {id}
+}
+function inspect(url,origin='link'){
+ const result=inspectUrl(url);
+ if(result.id){
+  const id=result.id;
+  if(S.apps[id]){openDrawer({type:'detail',id,prev:'manage'});notify('该版本已安装，无需重复添加','Info');return}
+  openDrawer({type:'review',id,origin,url:APPS[id].url,pinChecked:!!S.pins[id],orderKey:pkey()})
+ }else{
+  if(url)record('拒绝安装',result.title,'deny');
+  openDrawer({type:'cordis',tab:'add',url,err:result,more:url===BAD});
+  $('#pkgUrl')?.setAttribute('aria-invalid','true')
+ }
+}
+function reviewPanel(){
+ const d=drawer,k=d.id,a=APPS[k],pinned=S.pins[k]===a.fp,needsQuote=k==='game'&&S.price>0&&!bought();
+ return `<div class="panelbody review">
+ <div class="apphead">${appIcon(k,'lg')}<div><h2>${a.name}</h2><p class="sub">${a.type} · v${a.ver} · ${a.size}</p></div>${badge(labelPrice(k),needsQuote?'warn':'safe')}</div>
+ <p class="appdesc">${a.desc}</p>
+ <div class="infobox">${row('发布者',a.author)}${row('安装来源',a.host)}${row('版本','v'+a.ver)}
+ <div class="data-row"><span>包签名</span>${badge('模拟匹配','safe','ShieldCheck')}</div>
+ ${d.origin==='shop'?row('发现渠道','岛集 · 第三方商店'):''}
+ </div>
+ <details class="moreinfo"><summary>查看包标识和摘要${ico('ChevronDown',15)}</summary>
+ <div class="fineprint">包标识 <code>${a.code}</code>安装包 <code>${esc(a.url)}</code>内容摘要 · SHA-256（合成）<code>${a.hash}</code>离线演示没有实际验签，也不能证明应用安全或链上状态。</div>
+ </details>
+ <h3>安装后允许</h3>
+ <div class="rights">
+ <div>${ico('CheckCircle',18)}<span>在左侧栏加入应用入口。</span></div>
+ <div>${ico('CheckCircle',18)}<span>${a.permission}</span></div>
+ <div>${ico('CircleSlash2',18)}<span>不含 Agent 访问、其他应用数据、联网或付款权限。</span></div>
+ </div>
+ ${pinned?box('ShieldCheck','发布者与上次一致',a.fp+' · 本机已固定','good'):`<div class="fingerprint">
+ <div><b>首次确认发布者</b>${btn('contact',d.card?'收起模拟名片':'查看模拟名片','BadgeCheck','textbtn')}</div>
+ <code>${a.fp}</code>
+ ${d.card?`<div class="authorcard"><strong>${a.author} · 模拟名片</strong><code>${a.fp}</code><p>模拟通过独立渠道收到的指纹。真实安装需自行向作者核对。</p></div>`:''}
+ <label class="checkline"><input type="checkbox" id="pinOk" ${d.pinChecked?'checked':''}><span>我已核对模拟指纹，并为此包固定发布者</span></label>
+ <div class="pinerror" id="pinerror" role="status"></div></div>`}
+ ${k==='notes'&&S.hasNotes?box('Database','发现保留的本地笔记','重装后可直接打开，Agent 需要重新授权。','good'):''}
+ ${k==='game'?box('Coins',bought()?'模拟报价已确认':'作者独立报价',bought()?'本机已有此版本的模拟凭证，没有真实转账。':'此版本需先单独确认模拟报价。报价确认不安装应用。','warn'):''}
+ </div>
+ <div class="panelbottom">${btn('review-back','返回','','plain')}
+ ${needsQuote?btn('quote','查看模拟报价','Coins','primary'):btn('install','确认安装','PackageCheck','primary',k)}
+ </div>`
+}
+function publisherAcknowledged(d){
+ if(S.pins[d.id]===APPS[d.id].fp||d.pinChecked)return true;
+ const error=$('#pinerror');if(error)error.textContent='请先核对发布者，并勾选上方的确认项。';
+ $('#pinOk')?.focus();return false
+}
+function installApp(id){
+ const d=drawer;
+ if(d?.type!=='review'||d.id!==id||!PACKAGES.includes(id))return;
+ if(inspectUrl(d.url).id!==id||S.apps[id])return inspect(d.url);
+ if(!publisherAcknowledged(d))return;
+ if(id==='game'&&S.price&&!bought())return openDrawer({type:'quote',review:d});
+ S.pins[id]=APPS[id].fp;S.apps[id]={on:true,hidden:false};S.order.unshift(id);
+ if(id==='notes'){S.hasNotes=true;S.grant=null;selectedBook='store';pageId=S.books.store[0].id}
+ record('安装并启用 · '+APPS[id].name,'v'+APPS[id].ver+' · '+APPS[id].author+' · 未授予 Agent 权限');
+ closeDrawer(false);view='home';mini=false;mobileNav=matchMedia('(max-width: 760px)').matches;
+ render();notify(APPS[id].name+'已加入左侧栏','PackageCheck')
+}
+function manageView(){
+ return `<div class="sectionhead">${heading('我的应用')}${btn('tab','添加链接','Plus','soft small','add')}</div>
+ ${S.order.length?`<p class="sub">隐藏只改变侧栏。停用会同时撤销 Agent 访问。</p>
+ <div class="manage-list">${S.order.map(id=>{const a=APPS[id];return `<button class="manage-row" data-do="app-detail" data-id="${id}">${appIcon(id,'lg')}<span><b>${a.name}</b><small>v${a.ver} · ${a.author}</small></span>${badge(!enabled(id)?'已停用':S.apps[id].hidden?'已隐藏':'已启用',enabled(id)&&!S.apps[id].hidden?'safe':'muted')}${ico('ChevronRight',17)}</button>`}).join('')}</div>`:
+ `<div class="empty">${ico('PackageOpen',36)}<h3>还没有安装应用</h3><p>粘贴作者的安装包链接，确认后应用就会出现在左侧栏。</p>${btn('tab','查看链接示例','Link','soft','add')}</div>`}
+ ${S.hasNotes?retained():''}
+ ${S.receipts.length?`<h3>模拟凭证</h3>${S.receipts.map(r=>box('ReceiptText','成圣 · v'+r.ver,r.price+' DEMO · '+r.recipient+' · 未转账','warn')).join('')}`:''}`
+}
+function retained(){
+ return `<div class="retained"><div class="sectionhead"><h3>本机数据</h3>${badge('仅本人可用','muted','HardDrive')}</div>
+ <p><strong>拾页笔记</strong> · 2 本，共 ${S.books.store.length+S.books.personal.length} 页</p>
+ <p class="hint">${S.apps.notes?'卸载应用时会保留笔记。':'笔记已保留。重装可重新打开，不恢复 Agent 授权。'}</p>
+ <div class="lineactions">${btn('export','导出笔记','Download','soft small')}${!S.apps.notes?btn('reinstall','重新安装','PackagePlus','soft small','notes'):''}</div></div>`
+}
+function appDetails(){
+ const id=drawer.id,a=APPS[id],inst=S.apps[id];if(!inst)return noAccess();
+ return `<div class="panelbody">
+ <div class="apphead">${appIcon(id,'lg')}<div><h2>${a.name}</h2><p class="sub">v${a.ver} · ${a.author}</p></div>${badge(inst.on?'已启用':'已停用',inst.on?'safe':'muted')}</div>
+ <p class="appdesc">${a.desc}</p>
+ <div class="infobox">${row('来源',a.host)}${row('固定指纹',a.fp)}${row('应用权限',a.summary)}${row('Agent 访问',id==='notes'&&grantId()?'仅读《'+bookName(grantId())+'》':'无')}</div>
+ ${inst.on?`<div class="actionstack">${btn('open','打开'+a.name,'AppWindow','primary wide',id)}
+ ${id==='notes'?btn('authorize','管理 Agent 权限','BookLock','soft wide'):''}</div>`:''}
+ <h3>侧栏与运行</h3>
+ <div class="menulist">${inst.on?menuitem('hide',inst.hidden?'在侧栏显示':'从侧栏隐藏',inst.hidden?'Eye':'EyeOff',id,inst.hidden?'恢复入口':'保留运行和现有授权'):''}
+ ${inst.on&&!inst.hidden&&S.order.indexOf(id)>0?menuitem('move-first','移到顶部','Pin',id):''}
+ ${menuitem('toggle-app',inst.on?'停用应用':'重新启用',inst.on?'PowerOff':'Power',id,inst.on?'移除入口，撤销 Agent 授权':'恢复入口，不自动恢复授权')}
+ ${menuitem('uninstall','卸载应用','Trash2',id,'保留本机数据和已固定的发布者','danger')}</div>
+ ${id==='notes'?retained():''}
+ </div>`
+}
+function uninstallConfirm(){
+ const id=drawer.id,a=APPS[id];
+ return `<div class="panelbody">${heading('卸载「'+a.name+'」？','将移除侧栏入口，停用应用并撤销它提供给 Agent 的所有权限。')}
+ ${box('Database',id==='notes'?'保留全部笔记':id==='shop'?'保留通过岛集安装的应用':'保留应用数据',
+ id==='notes'?'重装后可重新打开原笔记。你也可以在 Cordis 的「已安装」页导出。对话中的历史摘要不会被删除。':id==='shop'?'商店只提供发现渠道，已经安装的应用仍可单独使用。':'保留当前存档、发布者指纹和已有的模拟凭证。','good')}
+ </div><div class="panelbottom">${btn('app-detail','取消','','plain',id)}${btn('confirm-remove','确认卸载','Trash2','destructive',id)}</div>`
+}
+function changeApp(id,action){
+ if(!S.apps[id])return;
+ let a=S.apps[id],title='';
+ if(action==='move-first'){S.order=[id,...S.order.filter(k=>k!==id)];title='已移到顶部'}
+ if(action==='hide'){a.hidden=!a.hidden;title=a.hidden?'已从侧栏隐藏':'已在侧栏显示'}
+ if(action==='toggle-app'){a.on=!a.on;a.hidden=false;title=a.on?'已启用':'已停用'}
+ if(action==='confirm-remove'){
+  if(drawer?.type!=='uninstall'||drawer.id!==id)return;
+  delete S.apps[id];S.order=S.order.filter(k=>k!==id);title='已卸载'
+ }
+ if(id==='notes'&&!enabled(id)){if(S.grant)record('已撤销 Agent 访问','拾页笔记 · '+bookName(S.grant.book),'change');S.grant=null;selectedTarget=''}
+ if(view===id&&(!enabled(id)||a.hidden)){view='home';activeThread=''}
+ record(title+' · '+APPS[id].name,action==='hide'?'仅调整侧栏，权限不变':action==='confirm-remove'?'数据和已固定的发布者保留':'用户手动操作','change');
+ closeDrawer(false);mobileNav=false;
+ if(action==='confirm-remove'||action==='toggle-app'||action==='hide'&&a.hidden)drawer={type:'cordis',tab:'manage'};
+ render();notify(title+APPS[id].name+(id==='notes'&&action==='confirm-remove'?'，笔记已保留':''))
+}
+function audit(){
+ return `${heading('操作记录','只存最近 100 条本机操作，不记录笔记正文。')}
+ ${S.events.length?`<div class="loglist">${S.events.map(r=>`<div class="logrow ${r.kind}"><span>${ico(r.kind==='deny'?'ShieldAlert':r.kind==='change'?'RefreshCw':'CircleCheck',18)}</span><div><strong>${esc(r.label)}</strong><p>${esc(r.detail)}</p></div><time>${esc(r.at)}</time></div>`).join('')}</div>`:`<div class="empty">${ico('History',34)}<h3>暂无操作</h3><p>安装、授权和访问结果会显示在这里。</p></div>`}`
+}
+
+
+
+function shopView(){
+ let listings=['game','notes','xenda'].filter(x=>filterShop==='all'||filterShop===x);
+ return `<div class="scrollapp shopapp"><div class="appwidth">
+ <div class="shophero">${lighthouse()}<div>
+ <div class="storebrand">${ico('Store',18)}第三方商店 · 岛集编辑部</div>
+ <h1>岛集</h1><p>一个小而独立的应用选集。</p>
+ </div></div>
+ <div class="shopfilters">${[['all','全部'],['game','游戏'],['notes','笔记'],['xenda','企业应用']].map(([key,label])=>btn('shop-filter',label,'',filterShop===key?'active':'',key)).join('')}</div>
+ <div class="shopitems">${listings.map(id=>{
+ const a=APPS[id];return `<article class="shopcard ${id}">
+ <div class="shopvisual">${id==='xenda'?officeArt():art(id==='game'?'game':'note')}</div>
+ <div class="shopinfo"><div class="apphead">${appIcon(id,'lg')}<div><h2>${a.name}</h2><p class="sub">${a.author}</p></div></div>
+ <p>${a.desc}</p>
+ <div class="shopprice">${badge(id==='game'&&S.price&&!bought()?labelPrice(id)+' · 模拟':labelPrice(id),id==='game'?'warn':'muted')}${ib('copy-link','复制'+a.name+'链接','Copy',id,'',16)}</div>
+ ${S.apps[id]?enabled(id)?btn('open','打开','AppWindow','soft wide',id):btn('app-detail','管理应用','Power','soft wide',id):btn('shop-review','交给 Cordis 检查','Package','soft wide',id)}
+ </div></article>`}).join('')}</div>
+ <div class="storefoot">${ico('ShieldCheck',17)}<span>岛集只提供链接。安装与模拟报价确认都由你在 Cordis 中完成。</span></div>
+ </div></div>`
+}
+function officeArt(){return `<svg viewBox="0 0 420 170" aria-hidden="true" class="officepic">
+ <g fill="#bdccdd"><path d="M18 170V95l60-29 50 27v77Z"/><path d="M219 170V50l57-22 73 37v105Z"/></g>
+ <path d="M67 170V89l78-45 44 21v105Zm181 0V80l66-30 45 22v98" fill="#7a91b5"/>
+ <path d="M130 170V47l65-28 78 31v120" fill="#49648f"/><path d="M195 19v151h78V50" fill="#2d4572"/>
+ <path d="M293 170V97l46-24 45 19v78" fill="#a3b7ce"/>
+ ${Array.from({length:9},(_,i)=>`<path d="M140 ${54+i*13}l45 -19m19 1 59 24M78 ${99+i*12}l45-24m181 ${33-i}l33-18" stroke="#fffdf3" stroke-width="3" opacity=".6"/>`).join('')}
+ </svg>`}
+function gameView(){
+ const g=S.game,level=Math.floor(g.energy/10),names=['初入山门','凝神静气','观照天地','返璞归真','心如明镜'];
+ return `<div class="scrollapp gameapp"><div class="gamecard">
+ <div class="gamebar"><span>云岫社 · 本机存档</span><span>第 ${g.day} 日</span></div>
+ <div class="gametitle"><h1>成圣</h1><p>山  居  小  记</p></div>
+ <div class="gamemountains">${art('game')}</div>
+ <div class="gamebody"><div class="stagerow"><span>${names[level%names.length]}</span><small>修为 ${g.energy}</small></div>
+ <progress max="10" value="${g.energy%10}"></progress>
+ <p class="gamepoem">${esc(g.scenes[0]||'山路尽头，一座小观掩在松云里。')}</p>
+ <div class="gamebuttons">${btn('play','静坐 · 修为 +2','Sunrise','gameaction','sit')}${btn('play','访山 · 修为 +3','Mountain','gameaction','climb')}</div>
+ <p class="gamehint">合成玩法示例 · 每次行动消耗一日，修为满十进阶。</p>
+ </div></div></div>`
+}
+function play(id){
+ if(!enabled('game'))return;
+ const g=S.game,x=id==='sit';g.day++;g.energy+=x?2:3;
+ let lines=x?['听了一夜松风，心静了些。','檐下落过雨，石阶上添了青苔。','日光穿过松针，落在摊开的书页上。']:['翻过西岭，看见云海尽头的古塔。','登临高处，山下炊烟刚起。','遇见一位采茶人，借一碗泉水解渴。'];
+ g.scenes=[lines[g.day%3],...g.scenes].slice(0,5);
+ save();render()
+}
+const candidates=[['周沐','未定级','请先确定职级。部门还有名额，也不能绕过职级检查。'],['陈雨','P4','P4 的 4 个名额已用完。不能借用 P5 的剩余名额。'],['宋辰','P5','P5 还有 2 个名额。允许进入下一步，本次试算不占用编制。']];
+function business(){
+ const c=candidates[candidate];
+ return `<div class="scrollapp enterprise"><div class="appwidth">
+ <div class="enterprisehead"><div><div class="eyebrow">XENDA　/　人力资源</div><h1>入职编制检查</h1><p>山谷创意 · 产品设计部</p></div>${badge('严格职级编制','muted','ShieldCheck')}</div>
+ <div class="statcards">${[['部门余量','2','10 个名额，已占用 8 个'],['P4','0','已占用 4 / 4'],['P5','2','已占用 4 / 6']].map(([a,b,c])=>`<div><span>${a}</span><b>${b}</b><small>${c}</small></div>`).join('')}</div>
+ <section class="businesscase"><h2>选择候选人试算</h2><div class="candidategrid">${candidates.map(([name,rank],i)=>`<button class="candidate ${candidate===i?'chosen':''}" data-do="candidate" data-id="${i}"><span>${name}</span><small>${rank}</small><span class="radio"></span></button>`).join('')}</div>
+ ${box(candidate===2?'CheckCircle':'ShieldAlert',c[0]+' · '+(candidate===2?'检查通过':'已拦截'),c[2],candidate===2?'good':'warn')}
+ <div class="businessfoot">${btn('enterprise-case','用 Skills 生成验收','ListChecks','soft')}<span>仅合成数据 · 不提交人事操作</span></div>
+ </section></div></div>`
+}
+function quotePanel(){
+ return `<div class="panelbody">${heading('检查模拟报价','成圣 · v'+APPS.game.ver+' · 单版本使用权')}
+ <div class="quoteamount"><strong>${S.price.toFixed(2)}</strong> DEMO<small>虚构的虚拟货币单位 · 不发生转账</small></div>
+ <div class="infobox">${row('定价方','云岫社（作者）')}${row('模拟收款地址',recipients[S.recipient])}${row('报价版本','Q'+S.revision)}${row('分发渠道',drawer.review.origin==='shop'?'岛集':'直接链接')}</div>
+ ${box('ShieldCheck','只记录本机模拟凭证','不会连接钱包或区块链，不会自动安装应用，也不授予 Agent 权限。','warn')}
+ <p class="hint">确认后返回安装页。即使此时取消安装，已确认的模拟报价仍保存在本机。</p></div>
+ <div class="panelbottom">${btn('cancel-quote','取消','','plain')}${btn('agree-quote','仅确认模拟报价','ReceiptText','primary')}</div>`
+}
+function agreeQuote(){
+ const d=drawer;
+ if(d.type!=='quote'||d.review.id!=='game'||!publisherAcknowledged(d.review)||d.review.orderKey!==pkey()||S.apps.game){
+ return notify('报价或应用状态已变，请重新检查','Info')
+ }
+ if(!bought()){S.receipts.push({app:'game',price:S.price.toFixed(2),ver:APPS.game.ver,recipient:recipients[S.recipient],rev:S.revision});
+ record('已确认成圣模拟报价',S.price.toFixed(2)+' DEMO · 未转账，未安装，未授权')}
+ openDrawer(d.review);notify('已记录模拟凭证。应用尚未安装','ReceiptText')
+}
+function authorPanel(){
+ return `<div class="panelbody">${heading('云岫社 · 作者视角','模拟作者为《成圣》v0.8.1 设置虚拟货币报价，再将同一个包链接交给用户或第三方商店。')}
+ <div class="infobox">${row('包标识',APPS.game.code)}${row('发布者',APPS.game.author)}${row('签名指纹 · 模拟',APPS.game.fp)}</div>
+ <label class="field"><span>作者定价 · DEMO 币</span><input type="number" min="0" max="9999" step="0.01" id="authorPrice" value="${S.price.toFixed(2)}"></label>
+ <label class="field"><span>模拟收款地址</span><select id="authorRecipient">${recipients.map((v,i)=>`<option value="${i}" ${S.recipient===i?'selected':''}>${v}</option>`).join('')}</select></label>
+ <p class="hint">只可选择虚构地址。价格设为 0 即免费，改价对已确认的模拟凭证无影响。没有真实上架和转账。</p>
+ ${btn('save-quote','保存本机报价','Coins','primary wide')}
+ <div class="separate"><span>作者发出的链接</span></div>
+ <div class="samplecode"><code>${APPS.game.url}</code>${ib('copy-link','复制成圣链接','Copy','game')}</div>
+ ${btn('author-test','以用户身份检查这个包','Package','soft wide')}
+ </div>`
+}
+function saveAuthor(){
+ let el=$('#authorPrice'),v=Number(el.value),a=Number($('#authorRecipient').value);
+ if(!el.value.trim()||!el.checkValidity()||!Number.isFinite(v)||!recipients[a])return notify('请输入 0 到 9999 之间的金额，最多两位小数','Info');
+ v=Number(v.toFixed(2));
+ if(v!==S.price||a!==S.recipient){
+ S.price=v;S.recipient=a;S.revision++;record('作者更新模拟报价','成圣 · Q'+S.revision+' · '+S.price.toFixed(2)+' DEMO','change');render()}
+ notify('仅更新本机演示报价，未对外发布','Coins')
+}
+
+
+
+function menuitem(action,label,icon,id='',hint='',extra=''){
+ return `<button class="menuitem ${extra}" data-do="${action}" data-id="${esc(id)}"><span class="micon">${ico(icon,19)}</span><span><b>${esc(label)}</b>${hint?`<small>${esc(hint)}</small>`:''}</span>${ico('ChevronRight',16)}</button>`
+}
+function skillsPanel(){
+ return `<div class="panelbody">${heading('语义软件设计','先把一条规则说清楚，再让它经得起反例和验收。')}
+ <div class="menulist skillmenu">${SKILLS.map((s,i)=>menuitem('skill',s.name,s.icon,i,s.prompt,'qs'+i)).join('')}</div>
+ ${box('Lightbulb','从一条规则开始','比如「读者最多同时借 3 本书」。选一个 Skill，就可以在同一段对话中继续尝试后两步。')}
+ <p class="hint">三项内置 Skills 均使用本地样例和模板，不读取你的应用数据。</p></div>`
+}
+function selectedSkillPanel(){
+ const d=drawer,s=SKILLS[d.index];
+ return `<div class="panelbody">${heading(s.name,s.prompt+'。选择样例，或输入自己的规则。')}
+ <div class="caseselect">${CASES.map((c,i)=>btn('case',c.label,'','casebtn '+(d.topic===i?'chosen':''),i)).join('')}</div>
+ <label class="field"><span>业务规则</span><textarea id="rule" rows="4" maxlength="650" placeholder="写下一条想验证的规则…">${esc(d.rule)}</textarea></label>
+ <p class="hint">示例有完整的本地推演。自定义规则只演示提问模板，不接入模型。</p>
+ </div><div class="panelbottom">${btn('skills','全部 Skills','','plain')}${btn('run-skill','运行「'+s.name+'」','Sparkles','primary')}</div>`
+}
+function guidePage(){
+ const items=[
+ ['右上角打开 Cordis','复制或填入拾页笔记的示例链接，检查包信息并确认安装。'],
+ ['在左侧栏打开拾页笔记','可以先尝试未授权总结，再选《山谷书店》并允许只读。'],
+ ['试试越界操作','总结授权本，再尝试读取另一本和写入，查看不同结果。'],
+ ['撤销或卸载','回到笔记页撤销授权，或从 Cordis 管理应用。重装后笔记仍在，权限需要重新授予。']
+ ];
+ return `<div class="panelbody">${heading('从一个链接开始','先试 2 分钟的笔记体验。整个流程都在本机模拟。')}
+ <ol class="guideitems">${items.map(([t,l])=>`<li><b>${t}</b><p>${l}</p></li>`).join('')}</ol>
+ ${btn('cordis','打开 Cordis','Package','primary wide')}
+ <h3>还可以试试</h3>
+ <div class="menulist">
+ ${menuitem('skills','语义设计 Skills','Layers','','从术语推到反例和验收')}
+ ${menuitem('more-fixtures','第三方店与失败样例','Link2','','从链接添加岛集，或验证签名异常')}
+ ${menuitem('author','模拟作者定价','Coins','','为成圣选择报价和虚构收款地址')}
+ ${menuitem('about','演示边界与本地数据','Info','','了解宿主与原型的差别')}
+ ${menuitem('reset','重置演示','RotateCcw','','清除当前原型数据，恢复初始样本','danger')}
+ </div></div>`
+}
+function aboutPage(){
+ return `<div class="panelbody">${heading('本地交互原型','用合成样本体验 Longe。请勿输入真实资料或实际收款地址。')}
+ <div class="explainlist">
+ <h3>工作台与应用</h3><p>初始只有 Agent 工作台。所有应用，包括第三方商店，都使用同一套安装流程。Longe 没有官方应用目录。</p>
+ <h3>本机演示</h3><p>链接、签名、报价、作者、应用与 Agent 全部为模拟。没有实际下载、执行包、调用线上模型、连接钱包或转账。笔记摘要由本地规则提取。</p>
+ <h3>状态与数据</h3><p>${localOK?'演示状态保存在当前浏览器本地，清除网站数据会清空它。':'此环境无法使用本地存储，关闭页面可能丢失本次操作。'}撤销阻止后续调用；对话中生成的副本需要单独删除。卸载保留应用数据，重置演示才会清空。</p>
+ <h3>真实宿主的差别</h3><p>此处用 .longe 表示拟议的统一链接。真实安装仍须独立核对发布者、版本和内容摘要。变更前端资源时可能要刷新，修改宿主配置时可能要重启。本原型用即时切换模拟。</p>
+ </div>
+ <div class="menulist">${menuitem('guide','体验指南','CircleHelp')}${menuitem('preferences','管理本机数据','HardDrive')}</div>
+ </div>`
+}
+function preferences(){
+ return `<div class="panelbody"><div class="apphead"><span class="userpic">${avatar()}</span><div><h2>林岚</h2><p class="sub">个人空间 · 合成身份</p></div>${badge('本机演示','muted','HardDrive')}</div>
+ <div class="menulist settingsmenu">
+ ${menuitem('manage','管理应用','Package','',S.order.length+' 个已安装')}
+ ${menuitem('agent-info','Agent 权限','ShieldCheck','',grantId()?'仅读《'+bookName(grantId())+'》':'没有应用数据权限')}
+ ${menuitem('log','操作记录','History')}
+ ${menuitem('author','模拟作者视角','Coins','','定价与收款地址')}
+ ${menuitem('guide','体验指南','CircleHelp')}
+ ${menuitem('about','关于本地演示','Info')}
+ </div>
+ ${S.hasNotes?retained():''}
+ <div class="menulist">${menuitem('reset','重置演示','RotateCcw','','恢复合成样本，清空本机改动','danger')}</div></div>`
+}
+function resetPanel(){
+ return `<div class="panelbody">${heading('重置本机演示？','将清除本原型内的对话、笔记修改、安装、存档、报价、授权与记录，恢复最初的合成样本。')}
+ ${S.hasNotes?btn('export','先导出笔记','Download','soft'):''}</div>
+ <div class="panelbottom">${btn('dismiss','取消','','plain')}${btn('confirm-reset','确认重置','RotateCcw','destructive')}</div>`
+}
+function agentPage(){
+ return `<div class="panelbody">${heading('Longe Agent','本地规则模拟 · 不连接线上模型')}
+ <div class="infobox">${row('内置 Skills','3 项')+row('读取范围',grantId()?'拾页笔记 · '+bookName(grantId()):'无应用数据权限')+row('写入与付款','不允许')}</div>
+ <div class="menulist">
+ ${enabled('notes')?menuitem('authorize','管理笔记授权','BookLock'):menuitem('cordis','通过链接添加应用','Package')}
+ ${menuitem('skills','内置 Skills','Layers')}
+ ${menuitem('log','查看访问记录','History')}</div>
+ ${grantId()?btn('revoke','撤销笔记授权','ShieldOff','textbtn danger'):''}
+ ${box('ShieldCheck','每次调用前检查权限','安装和报价确认都不会自动授予 Agent 数据权限。')}
+ </div>`
+}
+function contextPage(){
+ return `<div class="panelbody">${heading('选择演示内容','仅使用本地合成材料。')}
+ <div class="menulist">
+ ${enabled('notes')?menuitem('open','打开拾页笔记','NotebookPen','notes',grantId()?'仅读《'+bookName(grantId())+'》':'可在笔记页单独授权'):''}
+ ${menuitem('prompt','徒步清单','Mountain','hike','给我一份半天徒步的准备清单')}
+ ${menuitem('prompt','播客试播','Headphones','podcast','如何开始做第一期播客？')}
+ ${menuitem('skills','语义设计规则','Layers','','借书规则、笔记授权和职级编制')}
+ ${menuitem('cordis','用链接添加应用','PackagePlus')}</div></div>`
+}
+function searchResults(){
+ let q=navSearch.trim().toLowerCase();
+ return S.threads.filter(t=>[t.title,...t.rows.flatMap(r=>[r.q,...r.answer])].join(' ').toLowerCase().includes(q)).map(t=>menuitem('thread',t.title,'MessageSquare',t.id,t.time+' · '+t.rows.length+' 轮对话')).join('')||'<p class="sub blank">没有找到相关对话。</p>'
+}
+function searchPanel(){
+ return `<div class="panelbody"><label class="field"><span class="sr">查找对话</span><div class="inputicon">${ico('Search',18)}<input type="search" id="navsearch" placeholder="搜索标题和对话内容" value="${esc(navSearch)}" maxlength="100"></div></label><div id="searchresults" class="menulist">${searchResults()}</div></div>`
+}
+function threadPanel(){
+ let t=S.threads.find(t=>t.id===drawer.id);if(!t)return '';
+ return `<div class="panelbody"><label class="field"><span>对话名称</span><input id="threadname" value="${esc(t.title)}" maxlength="65"></label><p class="hint">删除对话会同时删除此处生成的摘要副本。笔记应用中的原文不受影响。</p></div>
+ <div class="panelbottom">${btn('delete-thread',drawer.again?'确定永久删除':'删除对话','Trash2','plain danger',t.id)}${btn('rename','保存名称','Check','primary',t.id)}</div>`
+}
+const dialogs={
+ export:['个人数据 · 本地导出',exportPanel],
+ cordis:['Cordis',cordisPage],review:['检查安装包',reviewPanel],detail:['管理应用',appDetails],uninstall:['卸载应用',uninstallConfirm],authorize:['Agent 访问权限',authorizePanel],edit:['拾页笔记',editPanel],
+ skills:['内置 Skills',skillsPanel],skill:['语义设计 Skill',selectedSkillPanel],agent:['Agent 权限',agentPage],context:['添加上下文',contextPage],about:['关于此原型',aboutPage],guide:['体验指南',guidePage],preferences:['个人空间',preferences],reset:['重置演示',resetPanel],search:['搜索对话',searchPanel],thread:['对话选项',threadPanel],quote:['独立确认 · 仅模拟',quotePanel],author:['作者工具 · 仅模拟',authorPanel]
+};
+function openDrawer(data){
+ clearExportURL();clearTimeout(toastTimer);$('#toasts').innerHTML='';
+ if(!drawer)focusReturn=document.activeElement;
+ mobileNav=false;
+ $('.rail')?.classList.remove('show');$('.navshade')?.remove();
+ drawer=data;renderOverlay()
+}
+function closeDrawer(focus=true){
+ clearExportURL();const wasOpen=!!drawer;drawer=null;$('#overlays').innerHTML='';$('#app').inert=false;
+ if(focus&&wasOpen&&focusReturn?.isConnected)focusReturn.focus({preventScroll:true})
+}
+function renderOverlay(){
+ const root=$('#overlays');
+ $('#app').inert=!!drawer;
+ if(!drawer){root.innerHTML='';return}
+ const [title,body]=dialogs[drawer.type];
+ const centered=['uninstall','reset','search','thread','skill','context','authorize','quote','edit'].includes(drawer.type);
+ const headIcon=['review','detail','cordis'].includes(drawer.type)?cordisMark(23):'';
+ root.innerHTML=`<div class="scrim ${centered?'centered':''}" data-backdrop>
+ <section aria-modal="true" tabindex="-1" role="dialog" aria-labelledby="paneltitle" class="sheet ${centered?'modal':''} ${drawer.type}sheet">
+ <div class="panelhead"><div>${headIcon} <span id="paneltitle">${title}</span></div>${ib('dismiss','关闭面板','X','','',20)}</div>
+ ${body()}</section></div>`;
+ const focus=$('#navsearch')||$('.sheet');focus?.focus({preventScroll:true});
+ if(drawer.type==='cordis'&&drawer.more&&!drawer.err){$('.others')?.scrollIntoView({block:'start'})}
+}
+async function copyText(text){
+ const supported=text===BAD||PACKAGES.some(id=>APPS[id].url===text);
+ if(supported){
+  copiedDemoUrl=text;
+  if($('#pastebar'))$('#pastebar').innerHTML=pasteOption()
+ }
+ let success=false;
+ try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(text);success=true}}catch{}
+ if(!success){
+  const t=document.createElement('textarea');t.value=text;t.className='copyhelper';($('.sheet')||document.body).append(t);t.select();
+  try{success=document.execCommand('copy')}catch{}t.remove()
+ }
+ if(!success&&$('#exportText')){$('#exportText').select();notify('已选中全部笔记，请手动复制','Info');return}
+ if(!success&&supported&&$('#pastebar')){notify('演示链接已暂存，可在输入框下粘贴','ClipboardPaste');return}
+ if(!success){
+  let matches=Array.from(document.querySelectorAll('.samplecode code')).find(c=>c.textContent===text);
+  if(matches){const r=new Range();r.selectNodeContents(matches);getSelection().removeAllRanges();getSelection().addRange(r);notify('已选中链接，请手动复制或直接点「填入链接」','Info')}
+  else notify('浏览器阻止复制，请手动选择文本','Info');
+ }else notify(text.startsWith('https://')?'链接已复制':'已复制到剪贴板','ClipboardCheck')
+}
+
+
+
+function openThread(id){if(activeThread!==id){draft='';selectedSkill=null}changeView('home',id)}
+function goSkills(index){
+ let topic=matchCase(draft);if(topic<0)topic=selectedCase;
+ openDrawer({type:'skill',index:Number(index),topic,rule:draft.trim()||CASES[topic].rule})
+}
+function dispatch(action,id,el){
+ switch(action){
+ case 'new':return newChat(true);
+ case 'home':return changeView('home');
+ case 'open':return openApp(id);
+ case 'mobile-nav':mobileNav=true;return render();
+ case 'close-nav':mobileNav=false;return render();
+ case 'collapse':mini=!mini;return render();
+ case 'thread':return openThread(id);
+ case 'thread-detail':return openDrawer({type:'thread',id});
+ case 'search':navSearch='';return openDrawer({type:'search'});
+ case 'rename':{
+  let val=$('#threadname').value.trim();let t=S.threads.find(t=>t.id===id);
+  if(!val||!t)return notify('请输入对话名称','Info');
+  t.title=val;save();closeDrawer(false);return render()
+ }
+ case 'delete-thread':
+  if(!drawer.again){drawer.again=true;el.lastChild.textContent='确定永久删除';return}
+  S.threads=S.threads.filter(t=>t.id!==id);save();closeDrawer(false);render();return notify('已删除对话');
+ case 'dismiss':return closeDrawer();
+ case 'preferences':case 'about':case 'guide':case 'author':case 'reset':case 'skills':return openDrawer({type:action});
+ case 'confirm-reset':{
+  S=seed();copiedDemoUrl='';save();closeDrawer(false);mini=false;activeThread='';selectedBook='store';pageId='opening';selectedCase=0;filterShop='all';candidate=0;selectedTarget='';draft='';selectedSkill=null;changeView();return notify('演示已重置')
+ }
+ case 'agent-info':return openDrawer({type:'agent'});
+ case 'add-context':return openDrawer({type:'context'});
+ case 'prompt':draft=id==='hike'?'帮我整理半天的徒步清单。':'怎么开始做第一期播客？';selectedSkill=null;closeDrawer(false);return render('#message');
+ case 'skill':return goSkills(id);
+ case 'case':drawer.topic=Number(id);drawer.rule=CASES[drawer.topic].rule;return renderOverlay();
+ case 'run-skill':{
+  const v=$('#rule').value.trim();
+  if(!v)return notify('请先输入业务规则','Info');
+  selectedCase=drawer.topic;return runSkill(drawer.index,drawer.topic,v)
+ }
+ case 'continue-skill':{
+  const t=S.threads.find(x=>x.id===activeThread),prev=t.rows.at(-1);
+  return runSkill(Number(id),prev.topic,prev.rule||CASES[prev.topic]?.rule,false)
+ }
+ case 'clear-skill':selectedSkill=null;return render('#message');
+ case 'load-prompt':selectedCase=Number(id);draft=CASES[selectedCase].rule;return render('#message');
+ case 'send':return send();
+ case 'copy-answer':return copyText(S.threads.find(t=>t.id===activeThread).rows.at(-1).answer.join('\n\n'));
+ case 'cordis':case 'manage':case 'log':return openDrawer({type:'cordis',tab:action==='cordis'?'add':action});
+ case 'more-fixtures':return openDrawer({type:'cordis',tab:'add',more:true});
+ case 'tab':return openDrawer({type:'cordis',tab:id,url:drawer.url||''});
+ case 'paste-demo':case 'fill-link':{
+  let url=action==='paste-demo'?copiedDemoUrl:id==='bad'?BAD:APPS[id].url;drawer.url=url;drawer.err=null;drawer.more=url!==APPS.notes.url;renderOverlay();
+  let input=$('#pkgUrl');input.focus({preventScroll:true});$('.panelbody').scrollTop=0;return
+ }
+ case 'copy-link':return copyText(id==='bad'?BAD:APPS[id].url);
+ case 'inspect':return inspect($('#pkgUrl').value);
+ case 'contact':{
+  let pos=$('.panelbody').scrollTop;drawer.card=!drawer.card;renderOverlay();$('.panelbody').scrollTop=pos;$('.fingerprint').scrollIntoView({block:'nearest'});return
+ }
+ case 'review-back':
+  if(drawer.origin==='shop')return closeDrawer();
+  return openDrawer({type:'cordis',tab:'add',url:drawer.url});
+ case 'install':return installApp(id);
+ case 'app-detail':return openDrawer({type:'detail',id});
+ case 'move-first':case 'hide':case 'toggle-app':case 'confirm-remove':return changeApp(id,action);
+ case 'uninstall':return openDrawer({type:'uninstall',id});
+ case 'reinstall':return inspect(APPS[id].url);
+ case 'book':selectedBook=id;pageId=S.books[id][0].id;return render();
+ case 'page':pageId=id;return render();
+ case 'cite':{
+  let [book,ref]=id.split('/');
+  if(!enabled('notes'))return;
+  selectedBook=book;pageId=ref;return changeView('notes')
+ }
+ case 'authorize':return openDrawer({type:'authorize',choice:grantId()||selectedBook});
+ case 'pick-book':drawer.choice=id;return renderOverlay();
+ case 'grant':return grant(id);
+ case 'revoke':return revoke();
+ case 'ask-summary':return agentRequest(id,'read','',view!=='home'||!activeThread);
+ case 'ask-other':return agentRequest(altBook(grantId()||selectedBook),'read','',view!=='home'||!activeThread);
+ case 'ask-write':return agentRequest(grantId()||selectedBook,'write','',view!=='home'||!activeThread);
+ case 'edit-page':case 'create-page':{
+  let p=action==='edit-page'?S.books[selectedBook].find(p=>p.id===pageId):{title:'',body:'',lead:'',tag:'笔记',tasks:[],done:[]};
+  return openDrawer({type:'edit',page:p})
+ }
+ case 'save-page':return savePage();
+ case 'export':if(S.hasNotes)return openDrawer({type:'export'});return;
+ case 'copy-export':if(drawer?.type==='export')return copyText(markdownNotes());return;
+ case 'shop-filter':filterShop=id;return render();
+ case 'shop-review':return inspect(APPS[id].url,'shop');
+ case 'quote':if(publisherAcknowledged(drawer))return openDrawer({type:'quote',review:drawer});return;
+ case 'cancel-quote':return openDrawer(drawer.review);
+ case 'agree-quote':return agreeQuote();
+ case 'author-test':return inspect(APPS.game.url);
+ case 'save-quote':return saveAuthor();
+ case 'candidate':candidate=Number(id);return render();
+ case 'enterprise-case':return runSkill(2,2);
+ case 'play':return play(id);
+ }
+}
+document.addEventListener('click',e=>{
+ if(e.target.matches('[data-backdrop]')){closeDrawer();return}
+ const b=e.target.closest('[data-do]');
+ if(!b||b.disabled)return;
+ dispatch(b.dataset.do,b.dataset.id||'',b)
+});
+document.addEventListener('input',e=>{
+ const el=e.target;
+ if(el.id==='message'){draft=el.value;resizeComposer()}
+ if(el.id==='rule'&&drawer)drawer.rule=el.value;
+ if(el.id==='navsearch'){navSearch=el.value;$('#searchresults').innerHTML=searchResults()}
+ if(el.id==='pkgUrl'&&drawer){
+  drawer.url=el.value;drawer.err=null;el.removeAttribute('aria-invalid');$('.inputsection .dangerbox')?.remove()
+ }
+});
+document.addEventListener('change',e=>{
+ let el=e.target;
+ if(el.id==='pinOk'&&drawer){drawer.pinChecked=el.checked;$('#pinerror').textContent=''}
+ if(el.dataset.task!=null&&view==='notes'&&enabled('notes')){
+  let page=S.books[selectedBook].find(p=>p.id===pageId);page.done[Number(el.dataset.task)]=el.checked;
+  el.closest('label').classList.toggle('done',el.checked);save()
+ }
+});
+document.addEventListener('keydown',e=>{
+ if(e.isComposing||e.keyCode===229)return;
+ if(e.key==='Escape'){if(drawer)closeDrawer();else if(mobileNav){mobileNav=false;render()}return}
+ if(drawer){
+  if(e.key==='Tab'){
+   const list=[...document.querySelectorAll('.sheet button:not(:disabled),.sheet input,.sheet summary,.sheet textarea,.sheet select,.sheet [tabindex="0"]')].filter(x=>x.getClientRects().length);
+   const first=list[0],last=list.at(-1);
+   if(e.shiftKey&&(document.activeElement===first||document.activeElement===$('.sheet'))){e.preventDefault();last?.focus()}
+   else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus()}
+  }
+  if(e.key==='Enter'&&e.target.id==='pkgUrl'){e.preventDefault();inspect(e.target.value)}
+  if(e.key==='Enter'&&e.target.id==='navsearch')$('#searchresults button')?.click();
+  if(e.key==='Enter'&&e.target.id==='threadname')$('[data-do="rename"]')?.click();
+  return
+ }
+ if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();navSearch='';openDrawer({type:'search'});return}
+ if((e.metaKey||e.ctrlKey)&&e.shiftKey&&e.key.toLowerCase()==='o'){e.preventDefault();newChat(true);return}
+ if(e.target.id==='message'&&e.key==='Enter'&&!e.shiftKey&&!matchMedia('(pointer:coarse)').matches){e.preventDefault();send()}
+});
+window.addEventListener('storage',e=>{
+ if(e.key!==KEY&&e.key!==null)return;
+ S=readState();closeDrawer(false);render();notify('本机另一窗口已更新演示状态','RefreshCw')
+});
+render();
+
+
+</script>
+</body>
+</html>
